@@ -1,0 +1,268 @@
+{
+  "id": "Vien_xa_bon_cau",
+  "name": "Nhắc đi nhắc lại kết quả",
+  "summary": "Vấn đề thường ngày → rủ mua nhưng chưa nói rõ là gì → kết quả → công dụng → giá → lặp lại kết quả → rủ dùng thử.",
+  "narrator": "Người nội trợ kể chuyện nhà mình, xưng 'em', gọi người xem là 'mấy vợ', giọng rủ rê vui vẻ",
+  "best_for": "Sản phẩm giá rẻ, dùng hằng ngày, tác dụng nhìn thấy ngay",
+  "needs": [
+    "Cảnh quay vấn đề",
+    "Tác dụng nhìn thấy được trên hình",
+    "Cận cảnh sản phẩm và bao bì"
+  ],
+  "opening_role": "problem",
+  "duration": 24.8,
+  "shot_count": 20,
+  "words_per_second": 4.1,
+  "beats": [
+    {
+      "order": 1,
+      "role": "problem",
+      "cue": "Nhắc một việc ai cũng làm hằng ngày rồi chỉ ra điều khó chịu trong đó",
+      "optional": false,
+      "start_percent": 0.0,
+      "percent": 13.1,
+      "seconds": 3.2,
+      "words": 16,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "hook",
+          "seconds": 0.6,
+          "example": "Hạt trong suốt phủ kín màn hình"
+        },
+        {
+          "label": "hook",
+          "seconds": 1.3,
+          "example": "Hạt đổi màu, nước xoáy xanh tím"
+        },
+        {
+          "label": "problem",
+          "seconds": 1.3,
+          "example": "Bồn cầu có nước nâu bẩn"
+        }
+      ],
+      "example_text": "Ngày nào mình chả phải đi, thế mà lại để cái toilet có mùi khó chịu"
+    },
+    {
+      "order": 2,
+      "role": "cta",
+      "secondary_role": "curiosity",
+      "cue": "Rủ mua ngay từ đầu nhưng chỉ nói 'cái này', không nói rõ là gì, để người xem tò mò",
+      "optional": false,
+      "start_percent": 13.1,
+      "percent": 5.6,
+      "seconds": 1.4,
+      "words": 8,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "product_intro",
+          "seconds": 1.6,
+          "example": "Các hộp sản phẩm"
+        }
+      ],
+      "example_text": "Mấy vợ sắm ngay cái này cho em"
+    },
+    {
+      "order": 3,
+      "role": "result",
+      "cue": "Tả trạng thái dễ chịu sau khi có sản phẩm",
+      "optional": false,
+      "start_percent": 18.7,
+      "percent": 7.5,
+      "seconds": 1.9,
+      "words": 9,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 1.5,
+          "example": "Bồn cầu nước xanh, hiệu ứng hoa"
+        }
+      ],
+      "example_text": "Nhà vệ sinh lúc nào cũng thơm thoang thoảng"
+    },
+    {
+      "order": 4,
+      "role": "benefits",
+      "cue": "Nói sản phẩm tác động thế nào và đem lại gì",
+      "optional": false,
+      "start_percent": 26.2,
+      "percent": 22.8,
+      "seconds": 5.6,
+      "words": 16,
+      "shot_count": 5,
+      "shots": [
+        {
+          "label": "product_intro",
+          "seconds": 0.4,
+          "example": "Viên tẩy còn trong vỉ"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 0.9,
+          "example": "Cầm viên tẩy, cận cảnh"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 0.4,
+          "example": "Chỉ vào chi tiết viên tẩy"
+        },
+        {
+          "label": "result",
+          "seconds": 2.9,
+          "example": "Xả nước, nước xanh cuốn trôi"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.8,
+          "example": "Thả viên tẩy vào két nước"
+        }
+      ],
+      "example_text": "Viên thả này thơm, mỗi lần xả nó cuốn trôi vết bẩn, làm sạch bồn cầu"
+    },
+    {
+      "order": 5,
+      "role": "reason_to_buy",
+      "cue": "Chen một câu về giá rẻ",
+      "optional": true,
+      "start_percent": 49.0,
+      "percent": 4.1,
+      "seconds": 1.0,
+      "words": 5,
+      "shot_count": 0,
+      "shots": [],
+      "example_text": "Giá thì nhỏ xíu à"
+    },
+    {
+      "order": 6,
+      "role": "sensation",
+      "cue": "Tả cảm giác ngay khi bước vào dùng",
+      "optional": true,
+      "start_percent": 53.1,
+      "percent": 11.2,
+      "seconds": 2.8,
+      "words": 11,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 1.0,
+          "example": "Nước xanh chảy trong bồn"
+        },
+        {
+          "label": "result",
+          "seconds": 1.9,
+          "example": "Bồn cầu sạch, hiệu ứng hoa"
+        }
+      ],
+      "example_text": "Xài xong, vô toilet là có ngay mùi thơm dễ chịu"
+    },
+    {
+      "order": 7,
+      "role": "result",
+      "cue": "So trước và sau bằng một con số: đỡ được bao nhiêu công sức",
+      "optional": false,
+      "start_percent": 64.3,
+      "percent": 21.2,
+      "seconds": 5.2,
+      "words": 18,
+      "shot_count": 4,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 1.9,
+          "example": "Nước xanh đậm xoáy trong bồn"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 0.8,
+          "example": "Cận viên tẩy"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 0.6,
+          "example": "Cầm viên tẩy trước hộp"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.8,
+          "example": "Cầm viên tẩy còn bọc màng trên bồn cầu"
+        }
+      ],
+      "example_text": "Từ ngày xài cái này em không phải chà toilet thường xuyên, 2 tuần mới chà một lần"
+    },
+    {
+      "order": 8,
+      "role": "result",
+      "cue": "Lặp lại kết quả chính",
+      "optional": false,
+      "start_percent": 85.5,
+      "percent": 5.9,
+      "seconds": 1.5,
+      "words": 10,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 0.5,
+          "example": "Nước xanh trong bồn"
+        },
+        {
+          "label": "result",
+          "seconds": 0.3,
+          "example": "Cận nước xanh"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 2.2,
+          "example": "Xoay viên tẩy trước camera"
+        }
+      ],
+      "example_text": "Mà nhà vệ sinh lúc nào cũng thơm thoang thoảng"
+    },
+    {
+      "order": 9,
+      "role": "reason_to_buy",
+      "cue": "Chốt lý do mua trong vài chữ",
+      "optional": true,
+      "start_percent": 91.4,
+      "percent": 2.4,
+      "seconds": 0.6,
+      "words": 3,
+      "shot_count": 0,
+      "shots": [],
+      "example_text": "Ngon, bổ, rẻ"
+    },
+    {
+      "order": 10,
+      "role": "cta",
+      "cue": "Rủ dùng thử, giọng nhẹ nhàng",
+      "optional": false,
+      "start_percent": 93.8,
+      "percent": 5.7,
+      "seconds": 1.4,
+      "words": 5,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "cta",
+          "seconds": 0.8,
+          "example": "Cận hộp, voice mời thử"
+        }
+      ],
+      "example_text": "Mấy vợ thử liền nha"
+    }
+  ],
+  "source": {
+    "video": "Vien_xa_bon_cau.mp4",
+    "product": "Viên tẩy bồn cầu",
+    "category": "Đồ gia dụng"
+  },
+  "performance": {
+    "views": null,
+    "likes": null,
+    "orders": null,
+    "note": ""
+  }
+}

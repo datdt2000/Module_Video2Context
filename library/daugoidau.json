@@ -1,0 +1,309 @@
+{
+  "id": "daugoidau",
+  "name": "Kể trải nghiệm của người thân",
+  "summary": "Vấn đề → sản phẩm → kết quả sớm → kể lại từ lúc hoài nghi → bằng chứng → nhắc kết quả → cảnh báo và mời mua.",
+  "narrator": "Người vợ kể chuyện mua sản phẩm cho chồng dùng, xưng 'em', gọi người xem là 'các vợ', giọng tâm sự như chị em",
+  "best_for": "Sản phẩm xử lý một vấn đề nhìn thấy được, khách từng thử nhiều loại không đỡ",
+  "needs": [
+    "Cảnh quay vấn đề trước khi dùng",
+    "Cảnh quay kết quả sau khi dùng",
+    "Người thật dùng sản phẩm",
+    "Bằng chứng chuyên môn có thật"
+  ],
+  "opening_role": "problem",
+  "duration": 35.4,
+  "shot_count": 25,
+  "words_per_second": 3.8,
+  "beats": [
+    {
+      "order": 1,
+      "role": "problem",
+      "cue": "Nói thẳng các triệu chứng khách đang chịu, liệt kê ngắn",
+      "optional": false,
+      "start_percent": 0.0,
+      "percent": 5.7,
+      "seconds": 2.0,
+      "words": 9,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "problem",
+          "seconds": 0.8,
+          "example": "Gãi đầu, gàu rơi"
+        },
+        {
+          "label": "problem",
+          "seconds": 0.8,
+          "example": "Cận gàu trắng trên tóc"
+        }
+      ],
+      "example_text": "Bị viêm nấm da đầu, gàu nhiều, ngứa ngáy"
+    },
+    {
+      "order": 2,
+      "role": "product_intro",
+      "cue": "Giới thiệu sản phẩm qua việc người thân đang dùng, nhấn thời gian dùng còn ngắn",
+      "optional": false,
+      "start_percent": 5.7,
+      "percent": 6.8,
+      "seconds": 2.4,
+      "words": 12,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "problem",
+          "seconds": 1.4,
+          "example": "Cận da đầu ửng đỏ"
+        },
+        {
+          "label": "product_intro",
+          "seconds": 1.7,
+          "example": "Cầm chai dầu gội, chỉ vào nhãn"
+        }
+      ],
+      "example_text": "Em gội cho chồng em cái này mới khoảng 1 tuần thôi"
+    },
+    {
+      "order": 3,
+      "role": "result",
+      "cue": "Khẳng định từng triệu chứng ở câu đầu đã hết",
+      "optional": false,
+      "start_percent": 12.6,
+      "percent": 15.5,
+      "seconds": 5.5,
+      "words": 14,
+      "shot_count": 4,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 0.6,
+          "example": "Vạch tóc, da đầu sạch"
+        },
+        {
+          "label": "result",
+          "seconds": 1.8,
+          "example": "Vạch tóc sau gáy, da đầu sạch"
+        },
+        {
+          "label": "result",
+          "seconds": 1.4,
+          "example": "Cận da đầu hơi đỏ, không thấy gàu"
+        },
+        {
+          "label": "result",
+          "seconds": 1.7,
+          "example": "Vạch tóc, da đầu sạch"
+        }
+      ],
+      "example_text": "Giờ đầu chồng em sạch gàu, hết viêm nấm, hết ngứa, trộm vía lắm"
+    },
+    {
+      "order": 4,
+      "role": "skepticism",
+      "cue": "Kể đã thử nhiều cách không đỡ, để người xem thấy giống mình",
+      "optional": false,
+      "start_percent": 28.1,
+      "percent": 11.8,
+      "seconds": 4.2,
+      "words": 17,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 1.4,
+          "example": "Xoa dầu gội trên lòng bàn tay"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.5,
+          "example": "Nam gội đầu, thấy mặt"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.3,
+          "example": "Gội đầu, nhiều bọt"
+        }
+      ],
+      "example_text": "Lúc đầu em cũng không kỳ vọng, vì chồng dùng nhiều loại rồi mà không cải thiện"
+    },
+    {
+      "order": 5,
+      "role": "reason_to_buy",
+      "cue": "Nêu lý do quyết định mua: được nhiều người khen và giá dễ chịu",
+      "optional": true,
+      "start_percent": 39.8,
+      "percent": 10.2,
+      "seconds": 3.6,
+      "words": 15,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 1.2,
+          "example": "Bơm dầu gội lên tóc"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 2.0,
+          "example": "Xoa bọt trên tóc"
+        }
+      ],
+      "example_text": "Thấy mọi người dùng loại này ok lắm, giá cũng rẻ nên em mua về"
+    },
+    {
+      "order": 6,
+      "role": "result",
+      "cue": "Kết quả vượt mong đợi sau thời gian ngắn",
+      "optional": true,
+      "start_percent": 50.1,
+      "percent": 5.6,
+      "seconds": 2.0,
+      "words": 10,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "product_intro",
+          "seconds": 1.3,
+          "example": "Cận chai dầu gội"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 0.9,
+          "example": "Nam gội đầu, nhìn từ sau"
+        }
+      ],
+      "example_text": "Được 1 tuần nay mà hiệu quả bất ngờ luôn"
+    },
+    {
+      "order": 7,
+      "role": "proof",
+      "cue": "Dẫn nguồn chuyên môn có thật để người xem yên tâm",
+      "optional": true,
+      "start_percent": 55.7,
+      "percent": 12.0,
+      "seconds": 4.2,
+      "words": 18,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 1.4,
+          "example": "Bơm dầu gội ra tay"
+        },
+        {
+          "label": "trust",
+          "seconds": 1.0,
+          "example": "Cận chai, voice nói bác sĩ đã thử nghiệm"
+        },
+        {
+          "label": "trust",
+          "seconds": 1.8,
+          "example": "Nữ cầm chai trước camera"
+        }
+      ],
+      "example_text": "Dầu gội này đã được bác sĩ da liễu thử nghiệm, mọi người cứ yên tâm sử dụng"
+    },
+    {
+      "order": 8,
+      "role": "result",
+      "cue": "Nhắc lại kết quả kèm cảm xúc",
+      "optional": false,
+      "start_percent": 67.7,
+      "percent": 8.2,
+      "seconds": 2.9,
+      "words": 10,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 2.4,
+          "example": "Vạch tóc sau gáy, da đầu sạch"
+        }
+      ],
+      "example_text": "Đầu chồng em giờ hết gàu, hết ngứa, mừng lắm"
+    },
+    {
+      "order": 9,
+      "role": "sensation",
+      "cue": "Tả cảm giác khi dùng: mùi, độ mát, sự dễ chịu",
+      "optional": true,
+      "start_percent": 75.9,
+      "percent": 10.6,
+      "seconds": 3.7,
+      "words": 9,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 2.2,
+          "example": "Bơm dầu gội ra tay, cận chất dầu gội"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.5,
+          "example": "Xoa bọt trên tóc"
+        }
+      ],
+      "example_text": "Mùi thơm dịu, gội vào mát, dễ chịu lắm"
+    },
+    {
+      "order": 10,
+      "role": "warning",
+      "cue": "Nhắc lại vấn đề, cảnh báo một thói quen sai làm nặng thêm",
+      "optional": true,
+      "start_percent": 86.4,
+      "percent": 10.6,
+      "seconds": 3.8,
+      "words": 15,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "problem",
+          "seconds": 1.5,
+          "example": "Gãi đầu, gàu rơi"
+        },
+        {
+          "label": "problem",
+          "seconds": 1.1,
+          "example": "Dùng que gạt gàu trên da đầu"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.9,
+          "example": "Xoa bọt trên tóc"
+        }
+      ],
+      "example_text": "Bị gàu nhiều, viêm nấm ngứa thì đừng gãi, không khỏi mà còn nặng thêm"
+    },
+    {
+      "order": 11,
+      "role": "cta",
+      "cue": "Bảo mua ngay bằng một câu rất ngắn",
+      "optional": false,
+      "start_percent": 97.1,
+      "percent": 2.9,
+      "seconds": 1.0,
+      "words": 5,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "cta",
+          "seconds": 0.6,
+          "example": "Cận chai dầu gội"
+        }
+      ],
+      "example_text": "Cứ mua cái chai này"
+    }
+  ],
+  "source": {
+    "video": "daugoidau.mp4",
+    "product": "Dầu gội",
+    "category": "Chăm sóc tóc"
+  },
+  "performance": {
+    "views": null,
+    "likes": null,
+    "orders": null,
+    "note": ""
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "dao_tia_long_mui",
+  "name": "Câu gây tò mò rồi nêu tính năng",
+  "summary": "Câu chia người xem thành hai kiểu → cách dùng đơn giản → đặc điểm → gọi đúng người có vấn đề → tiện lợi → giá → chỉ chỗ mua.",
+  "narrator": "Người bán giới thiệu thẳng với người xem, gọi là 'các vợ', không kể chuyện riêng, giọng dí dỏm rồi dứt khoát",
+  "best_for": "Dụng cụ nhỏ, dễ dùng, có chi tiết cấu tạo đáng nói",
+  "needs": [
+    "Cảnh quay thao tác dùng",
+    "Cận cảnh cấu tạo",
+    "Người thật dùng sản phẩm"
+  ],
+  "opening_role": "curiosity",
+  "duration": 23.3,
+  "shot_count": 20,
+  "words_per_second": 4.8,
+  "beats": [
+    {
+      "order": 1,
+      "role": "curiosity",
+      "cue": "Chia người xem thành hai kiểu, vế sau dẫn vào sản phẩm",
+      "optional": false,
+      "start_percent": 0.0,
+      "percent": 21.5,
+      "seconds": 5.0,
+      "words": 25,
+      "shot_count": 4,
+      "shots": [
+        {
+          "label": "problem",
+          "seconds": 1.5,
+          "example": "Cận lông mũi lộ ra ngoài"
+        },
+        {
+          "label": "problem",
+          "seconds": 1.3,
+          "example": "Nữ đưa tay lên mũi, ngại ngùng"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 0.8,
+          "example": "Đưa dao vào mũi, xoay"
+        },
+        {
+          "label": "result",
+          "seconds": 1.3,
+          "example": "Lông bám trên lưỡi dao"
+        }
+      ],
+      "example_text": "Trên đời có hai kiểu người không cần tỉa lông mũi: người không coi trọng ngoại hình và người chưa dùng dao tỉa chất lượng"
+    },
+    {
+      "order": 2,
+      "role": "how_to_use",
+      "cue": "Gọi tên sản phẩm, tả thao tác thật đơn giản và kết quả ngay sau đó",
+      "optional": false,
+      "start_percent": 21.5,
+      "percent": 19.5,
+      "seconds": 4.6,
+      "words": 21,
+      "shot_count": 3,
+      "shots": [
+        {
+          "label": "product_intro",
+          "seconds": 1.5,
+          "example": "Cầm hai cây dao tỉa"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.3,
+          "example": "Nữ dùng dao tỉa"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.7,
+          "example": "Cận mũi khi đang tỉa"
+        }
+      ],
+      "example_text": "Dao tỉa cầm tay này chỉ cần đưa vào mũi xoay nhẹ vài vòng, lông mũi sẽ được cắt gọn gàng",
+      "uncertain": true
+    },
+    {
+      "order": 3,
+      "role": "benefits",
+      "cue": "Nêu đặc điểm cấu tạo rồi nói lợi ích, gỡ nỗi lo về an toàn",
+      "optional": false,
+      "start_percent": 41.1,
+      "percent": 18.2,
+      "seconds": 4.2,
+      "words": 19,
+      "shot_count": 5,
+      "shots": [
+        {
+          "label": "result",
+          "seconds": 2.0,
+          "example": "Lông rơi ra khăn trắng"
+        },
+        {
+          "label": "benefits",
+          "seconds": 0.7,
+          "example": "Cận răng bảo vệ của lưỡi dao"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 0.4,
+          "example": "Lưỡi dao đặt cạnh lỗ mũi"
+        },
+        {
+          "label": "benefits",
+          "seconds": 0.8,
+          "example": "Cạ lưỡi dao lên da để thử"
+        },
+        {
+          "label": "benefits",
+          "seconds": 0.8,
+          "example": "Cận lưỡi dao"
+        }
+      ],
+      "example_text": "Lưỡi dao có răng bảo vệ, chỉ cắt lông, không tổn thương da, an toàn và dùng được lâu"
+    },
+    {
+      "order": 4,
+      "role": "problem",
+      "secondary_role": "curiosity",
+      "cue": "Gọi người đang gặp vấn đề, chỉ nhắc vấn đề, không nói dùng sản phẩm gì, để người xem tò mò",
+      "optional": false,
+      "start_percent": 59.2,
+      "percent": 9.6,
+      "seconds": 2.2,
+      "words": 11,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 1.1,
+          "example": "Cận mũi khi đang tỉa"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.1,
+          "example": "Cận mũi khi đang tỉa"
+        }
+      ],
+      "example_text": "Ai có lông mũi lộ ra ngoài cứ yên tâm dùng"
+    },
+    {
+      "order": 5,
+      "role": "benefits",
+      "cue": "Nêu sự tiện lợi trong đời sống hằng ngày",
+      "optional": true,
+      "start_percent": 68.8,
+      "percent": 7.5,
+      "seconds": 1.7,
+      "words": 10,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "product_intro",
+          "seconds": 1.6,
+          "example": "Dao nhỏ gọn trên tay"
+        }
+      ],
+      "example_text": "Một cây nhỏ xíu bỏ túi, đi đâu cũng tiện"
+    },
+    {
+      "order": 6,
+      "role": "other",
+      "cue": "Mở rộng đối tượng: ai cũng cần có",
+      "optional": true,
+      "start_percent": 76.3,
+      "percent": 7.9,
+      "seconds": 1.9,
+      "words": 8,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "how_to_use",
+          "seconds": 1.0,
+          "example": "Nam dùng dao tỉa"
+        },
+        {
+          "label": "how_to_use",
+          "seconds": 1.1,
+          "example": "Nữ khác dùng dao tỉa"
+        }
+      ],
+      "example_text": "Cả nam lẫn nữ đều phải thủ sẵn"
+    },
+    {
+      "order": 7,
+      "role": "reason_to_buy",
+      "cue": "Nêu giá ưu đãi ngay trước lời mời",
+      "optional": true,
+      "start_percent": 84.2,
+      "percent": 6.6,
+      "seconds": 1.6,
+      "words": 7,
+      "shot_count": 1,
+      "shots": [
+        {
+          "label": "cta",
+          "seconds": 1.8,
+          "example": "Nữ dùng dao tỉa, voice nói giá và mời mua"
+        }
+      ],
+      "example_text": "Đang có giá dùng thử siêu rẻ"
+    },
+    {
+      "order": 8,
+      "role": "cta",
+      "cue": "Chỉ rõ chỗ bấm mua",
+      "optional": false,
+      "start_percent": 90.9,
+      "percent": 8.5,
+      "seconds": 2.0,
+      "words": 10,
+      "shot_count": 2,
+      "shots": [
+        {
+          "label": "cta",
+          "seconds": 0.5,
+          "example": "Cầm hai cây dao tỉa"
+        },
+        {
+          "label": "cta",
+          "seconds": 1.1,
+          "example": "Hai cây dao trên tay"
+        }
+      ],
+      "example_text": "Các vợ nhớ nhấn ngay vào giỏ hàng thăm nhà"
+    }
+  ],
+  "source": {
+    "video": "dao_tia_long_mui.mp4",
+    "product": "Dao tỉa lông mũi",
+    "category": "Chăm sóc cá nhân"
+  },
+  "performance": {
+    "views": null,
+    "likes": null,
+    "orders": null,
+    "note": ""
+  }
+}
