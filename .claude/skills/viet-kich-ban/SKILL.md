@@ -8,7 +8,7 @@ argument-hint: <tên sản phẩm> [số kịch bản]
 
 Yêu cầu: $ARGUMENTS
 
-Chạy mọi lệnh từ thư mục gốc project, sau `source .venv/bin/activate`. Trước khi viết, đọc [cach-viet.md](cach-viet.md): các quy tắc và cách viết người dùng đã duyệt. Khi file đó khác với file này thì theo file đó, trừ mục "Không bịa".
+Chạy mọi lệnh từ thư mục gốc project, sau khi kích hoạt môi trường (xem mục Lệnh trong `CLAUDE.md`). Trước khi viết, đọc [cach-viet.md](cach-viet.md): các quy tắc và cách viết người dùng đã duyệt. Khi file đó khác với file này thì theo file đó, trừ mục "Không bịa".
 
 ## 1. Thông tin sản phẩm
 File: `products/<ten-khong-dau>/info.json`, các trường theo `products/_template.json`.
@@ -28,7 +28,7 @@ File: `products/<ten-khong-dau>/info.json`, các trường theo `products/_templ
 
 Lấy từ lời người dùng, phần còn thiếu thì hỏi **một lần**, gộp hết vào một tin nhắn. Người dùng nói chưa có thì ghi `null`. Chỉ ghi điều người dùng cung cấp. File đã có thì dùng lại, sửa phần người dùng vừa đổi.
 ```
-PYTHONPATH=src python -m video2context.script product "<sản phẩm>"
+python -m video2context script product "<sản phẩm>"
 ```
 
 ## 2. Chọn bố cục
@@ -56,21 +56,39 @@ Ghi mỗi kịch bản vào `products/<sản phẩm>/kich_ban/<id bố cục>.js
   "title": "Tên kịch bản",
   "narrator": "Ai nói, nói với ai, giọng thế nào",
   "lines": [
-    {"beat": 1, "text": "Lời thoại", "shots": ["Cảnh quay 1", "Cảnh quay 2"]}
+    {"beat": 1, "text": "Lời thoại", "shots": [
+      {
+        "description": "Một câu tả điều phải nhìn thấy trong cảnh",
+        "footage": "any",
+        "person": "A",
+        "must_show": ["điều bắt buộc có"],
+        "avoid": ["điều không được có"],
+        "queries_vi": ["từ khoá tìm video"],
+        "queries_en": ["search phrase"]
+      }
+    ]}
   ],
   "skipped": [{"beat": 7, "reason": "chưa có bằng chứng"}],
-  "to_confirm": ["Điều người dùng cần xác nhận là đúng"]
+  "to_confirm": [{"beat": 1, "claim": "Điều người dùng cần xác nhận là đúng"}]
 }
 ```
+Mỗi cảnh sẽ được một module khác dùng để tìm video, nên phải tự đủ nghĩa khi đọc riêng:
+- `footage`: `own_product` khi nhìn thấy rõ sản phẩm (phải quay đúng hàng đang bán); `any` khi không thấy sản phẩm, dùng được video nguồn khác.
+- `person`: các cảnh cần cùng một người thì ghi cùng một chữ cái. Không cần thì bỏ trường này.
+- `must_show`: 1-3 điều nhìn thấy được, không ghi cảm xúc hay lời thoại. `avoid` bỏ được nếu không có gì.
+- `queries_vi`, `queries_en`: 1-2 cụm mỗi loại, tả hình ảnh, không dùng tên thương hiệu.
+- `to_confirm`: còn mục nào thì bộ bàn giao ở trạng thái `draft`. Người dùng xác nhận rồi thì xoá mục đó và chạy lại `build`.
 
 ## 4. Kiểm tra và xuất
 ```
-PYTHONPATH=src python -m video2context.script check "<sản phẩm>"
-PYTHONPATH=src python -m video2context.script build "<sản phẩm>"
+python -m video2context script check "<sản phẩm>"
+python -m video2context script build "<sản phẩm>"
 ```
 Có lỗi thì sửa kịch bản, không sửa thư viện hay thông tin sản phẩm cho qua. Lệnh chỉ soát được cấu trúc, độ dài, chép lại và thiếu thông tin; **tự đọc lại** xem có ý nào không nằm trong file sản phẩm.
 
-Báo cho người dùng: lời thoại đầy đủ từng kịch bản, câu đã bỏ và lý do, điều cần xác nhận, đường dẫn `products/<sản phẩm>/kich_ban/index.md`.
+`build` ghi `kich_ban/index.md` để đọc, và `ban_giao/<tên kịch bản>/` gồm `kich_ban.json` + `HUONG_DAN.md` để mang sang module tìm video. Không sửa tay hai file này: sửa kịch bản rồi chạy lại `build`.
+
+Báo cho người dùng: lời thoại đầy đủ từng kịch bản, câu đã bỏ và lý do, điều cần xác nhận, đường dẫn `products/<sản phẩm>/kich_ban/index.md` và các thư mục trong `ban_giao/`; nói rõ bao nhiêu cảnh phải quay đúng sản phẩm.
 
 ## 5. Đề xuất cải tiến skill (làm mỗi lần chạy)
 Người dùng muốn skill này được bổ sung dần. Cuối mỗi lần chạy, xem có dấu hiệu nào sau đây không:

@@ -1,17 +1,18 @@
 """Bước 1: tìm các cảnh (đoạn giữa hai điểm cut) trong video.
 
-Chạy: PYTHONPATH=src python -m video2context.scenes input/*.mp4 --crop 0.12 0.53
+Chạy: python -m video2context scenes input/*.mp4 --crop 0.12 0.53
 Kết quả: output/<tên video>/scenes.json và scenes_sheet.jpg (ảnh để kiểm tra bằng mắt).
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 from scenedetect import ContentDetector, SceneManager, StatsManager, open_video
+
+from video2context.common import add_folders, load, save
 
 FULL_FRAME = (0.0, 1.0)
 
@@ -91,6 +92,14 @@ def detect_scenes(video: Path, crop=FULL_FRAME, start=0.0, end=None,
     }
 
 
+def save_image(path: Path, image: np.ndarray) -> None:
+    """Thay cho cv2.imwrite: trên Windows hàm đó không ghi được vào đường dẫn có dấu tiếng Việt."""
+    ok, data = cv2.imencode(path.suffix, image)
+    if not ok:
+        raise OSError(f"Không ghi được ảnh: {path}")
+    path.write_bytes(data.tobytes())
+
+
 def save_sheet(video: Path, scenes: list[dict], crop, path: Path, columns=5, cell_width=150) -> None:
     """Ghép ảnh đầu | ảnh cuối của từng cảnh thành một ảnh lớn."""
     wanted = {s["start_frame"] for s in scenes} | {s["end_frame"] - 1 for s in scenes}
@@ -120,8 +129,7 @@ def save_sheet(video: Path, scenes: list[dict], crop, path: Path, columns=5, cel
     while len(cells) % columns:
         cells.append(np.zeros_like(cells[0]))
     rows = [np.hstack(cells[i : i + columns]) for i in range(0, len(cells), columns)]
-    if not cv2.imwrite(str(path), np.vstack(rows)):
-        raise OSError(f"Không ghi được ảnh: {path}")
+    save_image(path, np.vstack(rows))
 
 
 def process(video: Path, output_root: Path, crop=FULL_FRAME, start=0.0, end=None,
@@ -143,21 +151,21 @@ def process(video: Path, output_root: Path, crop=FULL_FRAME, start=0.0, end=None
     folder = output_root / video.stem
     json_path, sheet_path = folder / "scenes.json", folder / "scenes_sheet.jpg"
     if not force and json_path.is_file() and sheet_path.is_file():
-        saved = json.loads(json_path.read_text(encoding="utf-8"))
+        saved = load(json_path)
         if saved.get("params") == params:
             return saved, True
 
     result = {**detect_scenes(video, crop, start, end, min_score, min_ratio, min_scene_sec), "params": params}
     folder.mkdir(parents=True, exist_ok=True)
     save_sheet(video, result["scenes"], crop, sheet_path)
-    json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    save(json_path, result)
     return result, False
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Tìm các đoạn cut trong video")
     parser.add_argument("videos", nargs="+", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("output"))
+    add_folders(parser, "output")
     parser.add_argument("--crop", nargs=2, type=float, default=FULL_FRAME, metavar=("TREN", "DUOI"),
                         help="vùng hình cần phân tích theo tỉ lệ chiều cao, ví dụ 0.12 0.53")
     parser.add_argument("--start", type=float, default=0.0, help="bỏ phần trước mốc này (giây)")

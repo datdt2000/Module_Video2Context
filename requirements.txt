@@ -1,4 +1,9 @@
-pywhispercpp==1.2.0
+# Chi dung ky tu khong dau trong file nay: pip tren Windows khong doc duoc tieng Viet
+# Cai chinh project, de chay duoc: python -m video2context
+-e .
+# Ban 1.2.0 cho Windows thieu whisper.dll
+pywhispercpp==1.2.0; sys_platform != "win32"
+pywhispercpp==1.3.0; sys_platform == "win32"
 static-ffmpeg==3.0
 scenedetect==0.7.4
 pytest==9.2.0

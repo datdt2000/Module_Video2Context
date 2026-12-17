@@ -1,7 +1,7 @@
 """Bước 6: ghép nhãn hình + vai trò lời thoại thành bố cục mẫu để tái sử dụng cho sản phẩm khác.
 
-Chạy: PYTHONPATH=src python -m video2context.layout check <tên> [--file voice_roles.new.json]
-      PYTHONPATH=src python -m video2context.layout build <tên> [<tên> ...]
+Chạy: python -m video2context layout check <tên> [--file voice_roles.new.json]
+      python -m video2context layout build <tên> [<tên> ...]
 Cần có output/<tên>/structure.json (bước 5), transcript.json (bước 2) và labels/<tên>/voice_roles.json (skill gan-nhan).
 Kết quả: library/<tên>.json và library/index.md. Trường `performance` do người dùng điền, chạy lại vẫn được giữ.
 """
@@ -10,7 +10,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from video2context.common import LABELS, ROLES, load, number, save, table
+from video2context.common import LABELS, ROLES, add_folders, load, number, save, table
 
 LAYOUT_KEYS = ("name", "summary", "product", "category", "narrator", "best_for", "needs")
 NO_PERFORMANCE = {"views": None, "likes": None, "orders": None, "note": ""}
@@ -166,7 +166,7 @@ def render_index(layouts: list[dict]) -> str:
             + [[str(b["order"]) + (" (bỏ được)" if b["optional"] else ""), number(b["percent"]), str(b["words"]), role_text(b), b["cue"],
                 str(b["shot_count"]), shot_text(b)] for b in x["beats"]]
         )]
-    parts.append("File này do `video2context.layout` tạo từ các file JSON cùng thư mục, đừng sửa tay. "
+    parts.append("File này do `video2context layout` tạo từ các file JSON cùng thư mục, đừng sửa tay. "
                  "Số liệu hiệu quả điền vào trường `performance` trong file JSON.")
     return "\n\n".join(parts) + "\n"
 
@@ -176,9 +176,7 @@ def main(argv=None) -> int:
     parser.add_argument("action", choices=("check", "build"))
     parser.add_argument("names", nargs="+", help="tên video, không có đuôi")
     parser.add_argument("--file", default="voice_roles.json", help="file cần soát (check)")
-    parser.add_argument("--output", type=Path, default=Path("output"))
-    parser.add_argument("--labels", type=Path, default=Path("labels"))
-    parser.add_argument("--library", type=Path, default=Path("library"))
+    add_folders(parser, "output", "labels", "library")
     args = parser.parse_args(argv)
     source = args.file if args.action == "check" else "voice_roles.json"
 

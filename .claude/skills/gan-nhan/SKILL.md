@@ -8,17 +8,17 @@ argument-hint: <tên video> [tên video khác...]
 
 Video cần gán: $ARGUMENTS (tên file trong `input/`, có hoặc không có đuôi). Không có tên thì liệt kê các video trong `input/` chưa có `library/<tên>.json` và hỏi người dùng chọn.
 
-Chạy mọi lệnh từ thư mục gốc project, sau `source .venv/bin/activate`. Đặt đường dẫn trong ngoặc kép. Làm xong từng video rồi mới sang video tiếp theo.
+Chạy mọi lệnh từ thư mục gốc project, sau khi kích hoạt môi trường (xem mục Lệnh trong `CLAUDE.md`). Đặt đường dẫn trong ngoặc kép. Làm xong từng video rồi mới sang video tiếp theo.
 
 ## 1. Kiểm tra đầu vào
-- Thiếu `output/<tên>/scenes.json`: chạy bước 1 theo `CLAUDE.md`. Video quay màn hình (có giao diện TikTok, thanh trạng thái) cần `--crop`, `--start`, `--end`: đề xuất giá trị và hỏi người dùng trước khi chạy. Video gốc thì không cần tham số.
+- Thiếu `output/<tên>/scenes.json`: chạy `python -m video2context analyze "input/<tên>.mp4"` (gộp bước 1-3, kể cả lấy ảnh ở mục 2). Video quay màn hình (có giao diện TikTok, thanh trạng thái) cần `--crop`, `--start`, `--end`: đề xuất giá trị và hỏi người dùng trước khi chạy. Video gốc thì không cần tham số.
 - Thiếu `transcript.json`: chạy bước 2 (sau bước 1, vì nó dùng `--start/--end` của bước 1). Nếu lệnh báo khoảng đã đổi thì hỏi người dùng trước khi thêm `--force`.
 - Đã có `scenes.json` thì dùng luôn, không chạy lại bước 1.
 - Nhãn nằm ở `labels/<tên>/`. Đã có `labels.json` mà thiếu `voice_roles.json` (hoặc ngược lại): chỉ làm phần còn thiếu. Đã có cả hai: hỏi người dùng muốn gán lại phần nào.
 
 ## 2. Lấy ảnh và lời thoại
 ```
-PYTHONPATH=src python -m video2context.labeling prepare "<tên>"
+python -m video2context labeling prepare "<tên>"
 ```
 Dùng Read mở **tất cả** các trang ảnh mà lệnh in ra. Mỗi ô là một cảnh, gồm 3 ảnh theo thứ tự thời gian. Lệnh cũng in lời thoại chồng lên từng cảnh; câu vắt qua hai cảnh sẽ hiện ở cả hai.
 
@@ -120,24 +120,23 @@ Video không có lời thoại: bỏ qua mục này và báo người dùng là 
 
 ## 5. Kiểm tra và xuất kết quả
 ```
-PYTHONPATH=src python -m video2context.labeling check "<tên>" --file <file nhãn hình vừa ghi>
-PYTHONPATH=src python -m video2context.layout check "<tên>" --file <file vai trò vừa ghi>
+python -m video2context labeling check "<tên>" --file <file nhãn hình vừa ghi>
+python -m video2context layout check "<tên>" --file <file vai trò vừa ghi>
 ```
 Có lỗi thì sửa rồi chạy lại.
 
-Nếu có file `.new.json`: với nhãn hình, chạy `PYTHONPATH=src python -m video2context.labeling compare "<tên>"`; với vai trò lời thoại, đặt trình tự vai trò cũ và mới cạnh nhau. Cho người dùng xem chỗ khác và hỏi dùng bản nào. Chỉ thay bản chính khi người dùng đồng ý, và giữ bản cũ dưới một tên chưa dùng. Chưa được đồng ý thì dừng ở đây.
+Nếu có file `.new.json`: với nhãn hình, chạy `python -m video2context labeling compare "<tên>"`; với vai trò lời thoại, đặt trình tự vai trò cũ và mới cạnh nhau. Cho người dùng xem chỗ khác và hỏi dùng bản nào. Chỉ thay bản chính khi người dùng đồng ý, và giữ bản cũ dưới một tên chưa dùng. Chưa được đồng ý thì dừng ở đây.
 
 Khi `labels.json` và `voice_roles.json` đều là bản chính:
 ```
-PYTHONPATH=src python -m video2context.report "<tên>"
-PYTHONPATH=src python -m video2context.layout build "<tên>"
+python -m video2context publish "<tên>"
 ```
-Muốn bảng so sánh thì chạy `report` với 2-5 tên video; kết quả ở `output/comparison.md`. Lệnh `build` giữ nguyên trường `performance` người dùng đã điền.
+Lệnh này soát lại hai file nhãn, đếm rồi ghi `library/`; có lỗi thì không ghi gì. Muốn bảng so sánh thì chạy `report` với 2-5 tên video; kết quả ở `output/comparison.md`. `publish` giữ nguyên trường `performance` người dùng đã điền.
 
 ## 6. Báo cáo cho người dùng
 Lấy mọi con số từ `library/<tên>.json` và `structure.json`, không tự đếm:
 1. Tên và tóm tắt bố cục, thời lượng, số câu, số cut.
 2. Bảng từng câu: vai trò, cách nói, % thời lượng, số cut, hình cần quay (có sẵn trong `library/index.md`).
 3. Các cảnh và câu `uncertain`, câu `other`: nêu rõ đang phân vân giữa gì và gì.
-4. Các "Điểm mới" mà lệnh `build` in ra, cùng cách viết đáng học trong video này. Đề xuất bổ sung vào skill `viet-kich-ban` (file `.claude/skills/viet-kich-ban/cach-viet.md`): thêm câu nào, vì sao. Chỉ ghi khi người dùng đồng ý; bỏ qua điều nằm trong mục "Đã từ chối" của file đó.
+4. Các "Điểm mới" mà lệnh `publish` in ra, cùng cách viết đáng học trong video này. Đề xuất bổ sung vào skill `viet-kich-ban` (file `.claude/skills/viet-kich-ban/cach-viet.md`): thêm câu nào, vì sao. Chỉ ghi khi người dùng đồng ý; bỏ qua điều nằm trong mục "Đã từ chối" của file đó.
 5. Nhắc điền `performance` (lượt xem, thích, đơn hàng) nếu người dùng có số liệu.

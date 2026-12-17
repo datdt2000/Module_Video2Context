@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from video2context import layout
+from video2context.analysis import layout
 from video2context.common import load, save
 
 # câu 1 nói 8 tiếng, câu 2 nói 2 tiếng, câu 3 nói 5 tiếng; `text` trong voice() ngắn hơn vì đã chép gọn

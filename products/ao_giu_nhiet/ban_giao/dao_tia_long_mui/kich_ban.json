@@ -1,0 +1,586 @@
+{
+  "schema": "video2context.script_package",
+  "schema_version": "1.0",
+  "script_id": "ao_giu_nhiet__dao_tia_long_mui",
+  "title": "Hai kiểu người mùa lạnh",
+  "status": "draft",
+  "language": "vi",
+  "product": {
+    "name": "Áo giữ nhiệt",
+    "category": "Thời trang",
+    "audience": null,
+    "problem": null,
+    "features": null,
+    "usage": null,
+    "results": null,
+    "sensation": null,
+    "price": null,
+    "offer": null,
+    "popularity": null,
+    "proof": null,
+    "experience": null,
+    "footage": null
+  },
+  "narrator": "Người bán nói thẳng với người xem, gọi 'cả nhà', dí dỏm rồi dứt khoát",
+  "layout": {
+    "id": "dao_tia_long_mui",
+    "name": "Câu gây tò mò rồi nêu tính năng"
+  },
+  "video": {
+    "aspect_ratio": "9:16",
+    "duration": 23.08,
+    "words_per_second": 5.2,
+    "timing": "estimated",
+    "line_count": 7,
+    "shot_count": 19
+  },
+  "unconfirmed_claims": [
+    {
+      "id": "c1",
+      "text": "Mặc hai lớp vẫn đủ ấm"
+    },
+    {
+      "id": "c2",
+      "text": "Vải mỏng"
+    },
+    {
+      "id": "c3",
+      "text": "Vải co giãn, ôm người"
+    },
+    {
+      "id": "c4",
+      "text": "Mặc trong áo khác không bị cộm"
+    },
+    {
+      "id": "c5",
+      "text": "Gấp lại rất nhỏ"
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "L01",
+      "layout_beat": 1,
+      "start": 0.0,
+      "end": 5.96,
+      "role": "curiosity",
+      "secondary_role": null,
+      "text": "Mùa lạnh có hai kiểu người: một là người mặc ba bốn lớp, tròn như cục bông mà vẫn run, hai là người mặc đúng hai lớp mà vẫn tỉnh bơ",
+      "unconfirmed_claims": [
+        "c1"
+      ],
+      "shots": [
+        {
+          "shot_id": "L01S01",
+          "start": 0.0,
+          "end": 1.82,
+          "duration": 1.82,
+          "label": "problem",
+          "description": "Người mặc rất nhiều lớp áo dày, đi lại vướng víu",
+          "footage": "any",
+          "person": "A",
+          "must_show": [
+            "một người mặc nhiều lớp áo dày",
+            "dáng cồng kềnh"
+          ],
+          "avoid": [
+            "khung cảnh mùa hè"
+          ],
+          "queries_vi": [
+            "người mặc nhiều lớp áo mùa đông",
+            "mặc áo dày cồng kềnh"
+          ],
+          "queries_en": [
+            "person wearing too many layers winter",
+            "bulky winter clothes walking"
+          ]
+        },
+        {
+          "shot_id": "L01S02",
+          "start": 1.82,
+          "end": 3.41,
+          "duration": 1.59,
+          "label": "problem",
+          "description": "Vẫn người đó co ro, xoa hai tay vì lạnh",
+          "footage": "any",
+          "person": "A",
+          "must_show": [
+            "co ro hoặc run",
+            "xoa tay"
+          ],
+          "avoid": [
+            "người đang cười thoải mái"
+          ],
+          "queries_vi": [
+            "người co ro vì lạnh",
+            "xoa tay cho ấm"
+          ],
+          "queries_en": [
+            "person shivering cold",
+            "rubbing hands cold winter"
+          ]
+        },
+        {
+          "shot_id": "L01S03",
+          "start": 3.41,
+          "end": 4.38,
+          "duration": 0.97,
+          "label": "how_to_use",
+          "description": "Người khác mặc áo giữ nhiệt sát người, đang khoác áo ngoài",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "áo giữ nhiệt ở lớp trong",
+            "động tác khoác áo ngoài"
+          ],
+          "avoid": [
+            "mặc quá hai lớp"
+          ],
+          "queries_vi": [
+            "mặc áo giữ nhiệt khoác áo ngoài"
+          ],
+          "queries_en": [
+            "thermal shirt putting on jacket"
+          ]
+        },
+        {
+          "shot_id": "L01S04",
+          "start": 4.38,
+          "end": 5.96,
+          "duration": 1.58,
+          "label": "result",
+          "description": "Người đó đi ngoài trời lạnh, dáng thoải mái",
+          "footage": "any",
+          "person": "B",
+          "must_show": [
+            "ngoài trời mùa lạnh",
+            "dáng thoải mái, áo gọn"
+          ],
+          "avoid": [
+            "co ro, run",
+            "mặc nhiều lớp dày"
+          ],
+          "queries_vi": [
+            "đi dạo ngoài trời mùa đông thoải mái"
+          ],
+          "queries_en": [
+            "person walking outdoors winter relaxed"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L02",
+      "layout_beat": 2,
+      "start": 5.96,
+      "end": 10.58,
+      "role": "how_to_use",
+      "secondary_role": "product_intro",
+      "text": "Khác nhau ở cái áo giữ nhiệt này nè, mặc sát người ở trong cùng, rồi khoác áo ngoài như bình thường là xong",
+      "unconfirmed_claims": [],
+      "shots": [
+        {
+          "shot_id": "L02S01",
+          "start": 5.96,
+          "end": 7.5,
+          "duration": 1.54,
+          "label": "product_intro",
+          "description": "Hai tay cầm áo giữ nhiệt giơ trước camera",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "nhìn rõ cả chiếc áo"
+          ],
+          "avoid": [
+            "logo hãng khác"
+          ],
+          "queries_vi": [
+            "cầm áo giữ nhiệt trước camera"
+          ],
+          "queries_en": [
+            "holding thermal shirt to camera"
+          ]
+        },
+        {
+          "shot_id": "L02S02",
+          "start": 7.5,
+          "end": 8.83,
+          "duration": 1.33,
+          "label": "how_to_use",
+          "description": "Tròng áo giữ nhiệt vào người",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "động tác mặc áo",
+            "áo ôm người"
+          ],
+          "avoid": [
+            "hở hang"
+          ],
+          "queries_vi": [
+            "mặc áo giữ nhiệt vào người"
+          ],
+          "queries_en": [
+            "putting on thermal base layer"
+          ]
+        },
+        {
+          "shot_id": "L02S03",
+          "start": 8.83,
+          "end": 10.58,
+          "duration": 1.75,
+          "label": "how_to_use",
+          "description": "Khoác áo ngoài lên trên áo giữ nhiệt",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "áo giữ nhiệt ở lớp trong",
+            "khoác áo ngoài"
+          ],
+          "avoid": [],
+          "queries_vi": [
+            "khoác áo ngoài lên áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "putting jacket over base layer"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L03",
+      "layout_beat": 3,
+      "start": 10.58,
+      "end": 14.62,
+      "role": "benefits",
+      "secondary_role": null,
+      "text": "Vải mỏng, co giãn, ôm người, nên mặc trong áo sơ mi hay áo len đều gọn gàng, không bị cộm",
+      "unconfirmed_claims": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "shots": [
+        {
+          "shot_id": "L03S01",
+          "start": 10.58,
+          "end": 12.18,
+          "duration": 1.6,
+          "label": "result",
+          "description": "Mặc xong, xoay người trước gương hoặc camera, dáng gọn",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "xoay người",
+            "dáng áo gọn, không cộm"
+          ],
+          "avoid": [
+            "áo rộng thùng thình"
+          ],
+          "queries_vi": [
+            "xoay người mặc áo giữ nhiệt dáng gọn"
+          ],
+          "queries_en": [
+            "turning around fitted base layer shirt"
+          ]
+        },
+        {
+          "shot_id": "L03S02",
+          "start": 12.18,
+          "end": 12.74,
+          "duration": 0.56,
+          "label": "benefits",
+          "description": "Cận mặt vải",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "cận chất vải"
+          ],
+          "avoid": [
+            "vải dày, thô"
+          ],
+          "queries_vi": [
+            "cận chất vải áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "thermal fabric close up"
+          ]
+        },
+        {
+          "shot_id": "L03S03",
+          "start": 12.74,
+          "end": 13.34,
+          "duration": 0.6,
+          "label": "how_to_use",
+          "description": "Kéo áo len trùm ra ngoài áo giữ nhiệt",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "áo len mặc ngoài",
+            "áo giữ nhiệt ở trong"
+          ],
+          "avoid": [],
+          "queries_vi": [
+            "mặc áo len ngoài áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "pulling sweater over base layer"
+          ]
+        },
+        {
+          "shot_id": "L03S04",
+          "start": 13.34,
+          "end": 13.98,
+          "duration": 0.64,
+          "label": "benefits",
+          "description": "Hai tay kéo giãn vải rồi thả ra",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "động tác kéo giãn vải"
+          ],
+          "avoid": [
+            "vải bị nhão, rách"
+          ],
+          "queries_vi": [
+            "kéo giãn vải áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "stretching elastic fabric hands"
+          ]
+        },
+        {
+          "shot_id": "L03S05",
+          "start": 13.98,
+          "end": 14.62,
+          "duration": 0.64,
+          "label": "benefits",
+          "description": "Cận cổ áo và đường may",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "cận cổ áo hoặc đường may"
+          ],
+          "avoid": [
+            "chỉ thừa"
+          ],
+          "queries_vi": [
+            "cận đường may cổ áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "shirt collar seam close up"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L04",
+      "layout_beat": 4,
+      "start": 14.62,
+      "end": 16.92,
+      "role": "problem",
+      "secondary_role": "curiosity",
+      "text": "Ai hay lạnh lưng lúc chạy xe sáng sớm thì thử đi",
+      "unconfirmed_claims": [],
+      "shots": [
+        {
+          "shot_id": "L04S01",
+          "start": 14.62,
+          "end": 15.77,
+          "duration": 1.15,
+          "label": "how_to_use",
+          "description": "Mặc áo giữ nhiệt trước khi ra cửa",
+          "footage": "own_product",
+          "person": "B",
+          "must_show": [
+            "mặc áo",
+            "bối cảnh trong nhà, gần cửa"
+          ],
+          "avoid": [],
+          "queries_vi": [
+            "mặc áo giữ nhiệt trước khi ra ngoài"
+          ],
+          "queries_en": [
+            "getting dressed thermal shirt before leaving home"
+          ]
+        },
+        {
+          "shot_id": "L04S02",
+          "start": 15.77,
+          "end": 16.92,
+          "duration": 1.15,
+          "label": "how_to_use",
+          "description": "Khoác áo ngoài, ngồi lên xe máy lúc sáng sớm",
+          "footage": "any",
+          "person": "B",
+          "must_show": [
+            "xe máy",
+            "ánh sáng sáng sớm hoặc trời lạnh"
+          ],
+          "avoid": [
+            "nắng gắt",
+            "không đội mũ bảo hiểm khi xe chạy"
+          ],
+          "queries_vi": [
+            "chạy xe máy sáng sớm mùa lạnh",
+            "ngồi lên xe máy mặc áo khoác"
+          ],
+          "queries_en": [
+            "riding motorbike cold morning jacket",
+            "vietnam scooter winter morning"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L05",
+      "layout_beat": 5,
+      "start": 16.92,
+      "end": 19.04,
+      "role": "benefits",
+      "secondary_role": null,
+      "text": "Gấp lại nhỏ xíu, bỏ balo đi du lịch cũng tiện",
+      "unconfirmed_claims": [
+        "c5"
+      ],
+      "shots": [
+        {
+          "shot_id": "L05S01",
+          "start": 16.92,
+          "end": 19.04,
+          "duration": 2.12,
+          "label": "product_intro",
+          "description": "Áo gấp gọn trên tay, bỏ vào balo",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "áo gấp nhỏ",
+            "balo"
+          ],
+          "avoid": [],
+          "queries_vi": [
+            "gấp áo giữ nhiệt bỏ vào balo"
+          ],
+          "queries_en": [
+            "folding shirt packing into backpack"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L06",
+      "layout_beat": 6,
+      "start": 19.04,
+      "end": 20.77,
+      "role": "other",
+      "secondary_role": null,
+      "text": "Đi học, đi làm, đi chơi đều mặc được",
+      "unconfirmed_claims": [],
+      "shots": [
+        {
+          "shot_id": "L06S01",
+          "start": 19.04,
+          "end": 19.86,
+          "duration": 0.82,
+          "label": "how_to_use",
+          "description": "Một người mặc gọn gàng đi làm hoặc đi học mùa lạnh",
+          "footage": "any",
+          "person": "C",
+          "must_show": [
+            "trang phục công sở hoặc đi học",
+            "mùa lạnh"
+          ],
+          "avoid": [
+            "trang phục mùa hè"
+          ],
+          "queries_vi": [
+            "trang phục đi làm mùa đông"
+          ],
+          "queries_en": [
+            "going to work winter outfit"
+          ]
+        },
+        {
+          "shot_id": "L06S02",
+          "start": 19.86,
+          "end": 20.77,
+          "duration": 0.91,
+          "label": "how_to_use",
+          "description": "Một người khác mặc đi chơi mùa lạnh",
+          "footage": "any",
+          "person": "D",
+          "must_show": [
+            "đi chơi ngoài trời hoặc quán cà phê",
+            "mùa lạnh"
+          ],
+          "avoid": [
+            "trang phục mùa hè",
+            "trùng người ở cảnh trước"
+          ],
+          "queries_vi": [
+            "đi chơi mùa đông với bạn bè"
+          ],
+          "queries_en": [
+            "friends hanging out winter outfit"
+          ]
+        }
+      ]
+    },
+    {
+      "line_id": "L07",
+      "layout_beat": 8,
+      "start": 20.77,
+      "end": 23.08,
+      "role": "cta",
+      "secondary_role": null,
+      "text": "Cả nhà bấm vào giỏ hàng, chọn đúng size rồi đặt nha",
+      "unconfirmed_claims": [],
+      "shots": [
+        {
+          "shot_id": "L07S01",
+          "start": 20.77,
+          "end": 21.49,
+          "duration": 0.72,
+          "label": "cta",
+          "description": "Cầm nhiều áo khác màu hoặc khác size",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "từ hai áo trở lên"
+          ],
+          "avoid": [
+            "màu, size shop không bán"
+          ],
+          "queries_vi": [
+            "nhiều màu áo giữ nhiệt"
+          ],
+          "queries_en": [
+            "several thermal shirts different colors"
+          ]
+        },
+        {
+          "shot_id": "L07S02",
+          "start": 21.49,
+          "end": 23.08,
+          "duration": 1.59,
+          "label": "cta",
+          "description": "Cận áo, ngón tay chỉ xuống góc giỏ hàng",
+          "footage": "own_product",
+          "person": null,
+          "must_show": [
+            "cận áo",
+            "tay chỉ xuống"
+          ],
+          "avoid": [
+            "giao diện hoặc logo sàn khác"
+          ],
+          "queries_vi": [
+            "tay chỉ xuống giỏ hàng"
+          ],
+          "queries_en": [
+            "finger pointing down product close up"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 """Bước 7: soát và xuất kịch bản viết từ bố cục trong library/.
 
-Chạy: PYTHONPATH=src python -m video2context.script product <sản phẩm>   # soát file thông tin sản phẩm
-      PYTHONPATH=src python -m video2context.script check <sản phẩm>     # soát mọi kịch bản của sản phẩm
-      PYTHONPATH=src python -m video2context.script build <sản phẩm>     # soát rồi ghi bản đọc index.md
+Chạy: python -m video2context script product <sản phẩm>   # soát file thông tin sản phẩm
+      python -m video2context script check <sản phẩm>     # soát mọi kịch bản của sản phẩm
+      python -m video2context script build <sản phẩm>     # soát rồi ghi index.md và bộ bàn giao
 Đầu vào: products/<sản phẩm>/info.json và products/<sản phẩm>/kich_ban/*.json. Phần viết do skill viet-kich-ban thực hiện.
+Kết quả: kich_ban/index.md để đọc, ban_giao/<kịch bản>/ để mang sang module tìm video (package.py).
 """
 
 import argparse
@@ -11,7 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-from video2context.common import ROLES, load, number, table
+from video2context.common import ROLES, add_folders, load, number, table
+from video2context.writing.package import build_package, line_seconds, write_package
 
 REQUIRED = ("name", "category", "problem", "features", "usage")
 PRODUCT_KEYS = (*REQUIRED, "audience", "results", "sensation", "price", "offer", "popularity", "proof",
@@ -26,6 +28,8 @@ ROLE_FACTS = {
 }
 MAX_LENGTH = 1.3  # lời thoại dài hơn câu mẫu quá mức này thì không đọc kịp
 COPY_WORDS = 6
+# any: dùng được video nguồn khác; own_product: phải quay đúng sản phẩm đang bán
+FOOTAGE = ("any", "own_product")
 
 
 def words_of(text: str) -> list[str]:
@@ -45,6 +49,19 @@ def copied(text: str, example: str) -> str | None:
         if tuple(mine[i : i + COPY_WORDS]) in runs:
             return " ".join(mine[i : i + COPY_WORDS])
     return None
+
+
+def shot_problems(shot) -> list[str]:
+    if not isinstance(shot, dict):
+        return ["phải là một object, xem mẫu trong skill viet-kich-ban"]
+    problems = [] if shot.get("description") else ["thiếu 'description'"]
+    if shot.get("footage") not in FOOTAGE:
+        problems.append(f"footage phải là một trong {FOOTAGE}")
+    for key in ("must_show", "queries_vi", "queries_en", "avoid"):
+        value = shot.get(key, [])
+        if not isinstance(value, list) or (not value and key != "avoid"):
+            problems.append(f"'{key}' phải là danh sách" + ("" if key == "avoid" else " không rỗng"))
+    return problems
 
 
 def script_problems(script: dict, layout: dict, product: dict) -> list[str]:
@@ -73,6 +90,8 @@ def script_problems(script: dict, layout: dict, product: dict) -> list[str]:
             problems.append(f"{where}: {count} tiếng, tối đa {limit}")
         if len(x.get("shots", [])) != beat["shot_count"]:
             problems.append(f"{where}: có {len(x.get('shots', []))} cảnh quay, bố cục cần {beat['shot_count']}")
+        for k, shot in enumerate(x.get("shots", []), 1):
+            problems += [f"{where}, cảnh {k}: {p}" for p in shot_problems(shot)]
         facts = ROLE_FACTS.get(beat["role"])
         if facts and not any(product.get(k) for k in facts):
             problems.append(f"{where}: vai trò '{ROLES[beat['role']]}' cần thông tin {' hoặc '.join(facts)}, sản phẩm chưa có")
@@ -80,6 +99,9 @@ def script_problems(script: dict, layout: dict, product: dict) -> list[str]:
             problems.append(f"{where}: câu gây tò mò không được nói tên sản phẩm")
         if phrase := copied(text, beat["example_text"]):
             problems.append(f"{where}: chép lại video mẫu: '{phrase}'")
+    for x in script.get("to_confirm", []):
+        if not isinstance(x, dict) or x.get("beat") not in used or not x.get("claim"):
+            problems.append("mỗi mục to_confirm cần 'beat' (số câu có trong lines) và 'claim'")
     return problems
 
 
@@ -92,9 +114,9 @@ def render(product: dict, items: list[tuple[str, dict, dict]]) -> str:
     for i, (file, script, layout) in enumerate(items, 1):
         beats, rows, clock = {b["order"]: b for b in layout["beats"]}, [], 0.0
         for line in script["lines"]:
-            end = clock + seconds(line, layout)
+            end = clock + line_seconds(line, layout)
             rows.append([f"{number(clock)} - {number(end)}", ROLES[beats[line["beat"]]["role"]], line["text"],
-                         "<br>".join(line["shots"]) or "(giữ hình câu kề bên)"])
+                         "<br>".join(shot["description"] for shot in line["shots"]) or "(giữ hình câu kề bên)"])
             clock = end
         parts += [f"## {i}. {script['title']}", f"Người nói: {script['narrator']}",
                   table([["Thời gian (s)", "Vai trò", "Lời thoại", "Cảnh quay"], *rows])]
@@ -102,26 +124,21 @@ def render(product: dict, items: list[tuple[str, dict, dict]]) -> str:
             parts.append("Câu đã bỏ: " + "; ".join(
                 f"{x['beat']} ({ROLES[beats[x['beat']]['role']]}): {x['reason']}" for x in script["skipped"]) + ".")
         if script.get("to_confirm"):
-            parts.append("Cần bạn xác nhận: " + "; ".join(script["to_confirm"]) + ".")
+            parts.append("Cần bạn xác nhận: " + "; ".join(f"câu {x['beat']}: {x['claim']}" for x in script["to_confirm"]) + ".")
         parts.append(f"File: `{file}`")
     parts.append("Thời gian là ước lượng theo tốc độ nói của video mẫu.")
     return "\n\n".join(parts) + "\n"
 
 
-def seconds(line: dict, layout: dict) -> float:
-    return len(line["text"].split()) / layout["words_per_second"]
-
-
 def length(script: dict, layout: dict) -> float:
-    return sum(seconds(line, layout) for line in script["lines"])
+    return sum(line_seconds(line, layout) for line in script["lines"])
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Soát và xuất kịch bản")
     parser.add_argument("action", choices=("product", "check", "build"))
     parser.add_argument("name", help="tên thư mục sản phẩm trong products/")
-    parser.add_argument("--products", type=Path, default=Path("products"))
-    parser.add_argument("--library", type=Path, default=Path("library"))
+    add_folders(parser, "products", "library")
     args = parser.parse_args(argv)
     folder, items = args.products / args.name / "kich_ban", []
 
@@ -154,6 +171,12 @@ def main(argv=None) -> int:
     if args.action == "build":
         (folder / "index.md").write_text(render(product, items), encoding="utf-8")
         print(f"Đã ghi {folder / 'index.md'}")
+        for file, script, layout in items:
+            stem = Path(file).stem
+            target = args.products / args.name / "ban_giao" / stem
+            write_package(target, build_package(f"{args.name}__{stem}", product, script, layout),
+                          args.products / "_huong_dan.md")
+            print(f"Đã ghi {target}")
     return 0
 
 

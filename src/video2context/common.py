@@ -1,4 +1,4 @@
-"""Tên nhãn và hàm nhỏ dùng chung cho các bước."""
+"""Tên nhãn, thư mục và hàm nhỏ dùng chung cho các bước."""
 
 import json
 from pathlib import Path
@@ -32,6 +32,17 @@ ROLES = {
     "cta": "Kêu gọi mua",
     "other": "Khác",
 }
+
+
+FOLDERS = ("input", "output", "labels", "library", "products")
+
+
+def add_folders(parser, *names: str) -> None:
+    """Thêm --input, --output... với tên thư mục mặc định của project."""
+    for name in names:
+        if name not in FOLDERS:
+            raise ValueError(f"Thư mục lạ: {name}")
+        parser.add_argument(f"--{name}", type=Path, default=Path(name))
 
 
 def load(path: Path) -> dict:

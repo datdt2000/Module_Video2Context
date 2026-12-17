@@ -1,6 +1,6 @@
 """Bước 5: ghép cảnh + nhãn + lời thoại thành bố cục và bảng so sánh.
 
-Chạy: PYTHONPATH=src python -m video2context.report daugoidau Vien_xa_bon_cau dao_tia_long_mui
+Chạy: python -m video2context report daugoidau Vien_xa_bon_cau dao_tia_long_mui
 Cần có output/<tên>/scenes.json, transcript.json và labels/<tên>/labels.json (nhãn từng cảnh).
 Kết quả: output/<tên>/structure.json; từ hai video trở lên thì thêm output/comparison.md so sánh các video đó.
 
@@ -8,9 +8,10 @@ Mọi mốc thời gian trong kết quả tính từ đầu đoạn được ph�
 """
 
 import argparse
+import sys
 from pathlib import Path
 
-from video2context.common import LABELS, load, number, save, table
+from video2context.common import LABELS, add_folders, load, number, save, table
 
 
 def voice_for(start: float, end: float, segments: list[dict]) -> str:
@@ -115,15 +116,18 @@ def render(structures: list[dict]) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Xuất bố cục video và bảng so sánh")
     parser.add_argument("names", nargs="+", help="tên video, không có đuôi")
-    parser.add_argument("--output", type=Path, default=Path("output"))
-    parser.add_argument("--labels", type=Path, default=Path("labels"))
+    add_folders(parser, "output", "labels")
     args = parser.parse_args(argv)
 
     structures = []
     for name in args.names:
         folder = args.output / name
-        structure = build_structure(load(folder / "scenes.json"), load(args.labels / name / "labels.json"),
-                                    load(folder / "transcript.json"))
+        try:
+            structure = build_structure(load(folder / "scenes.json"), load(args.labels / name / "labels.json"),
+                                        load(folder / "transcript.json"))
+        except (OSError, ValueError) as error:
+            print(f"LỖI - {error}", file=sys.stderr)
+            return 1
         save(folder / "structure.json", structure)
         print(f"Đã ghi {folder / 'structure.json'}")
         structures.append(structure)

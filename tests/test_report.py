@@ -1,6 +1,6 @@
 import pytest
 
-from video2context import report, transcribe
+from video2context.analysis import report, transcribe
 from video2context.common import load, save
 
 

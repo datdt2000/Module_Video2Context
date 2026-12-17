@@ -1,6 +1,6 @@
 import json
 
-from video2context import transcribe
+from video2context.analysis import transcribe
 
 
 def test_times_are_shifted_to_source_and_clamped():

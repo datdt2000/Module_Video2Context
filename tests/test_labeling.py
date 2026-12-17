@@ -3,7 +3,7 @@ import json
 import pytest
 from test_scenes import make_video
 
-from video2context import labeling, scenes
+from video2context.analysis import labeling, scenes
 from video2context.common import load
 
 

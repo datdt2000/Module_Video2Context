@@ -1,4 +1,4 @@
-# Bàn giao Video2Context (cập nhật 17/12/2026)
+# Bàn giao Video2Context (cập nhật 18/12/2026)
 
 Dành cho phiên Claude mới. Đọc sau `CLAUDE.md`: file đó có pipeline, quy ước, thư mục và lệnh chạy; file này ghi trạng thái, lý do và những điều chưa xong.
 
@@ -16,8 +16,9 @@ Dành cho phiên Claude mới. Đọc sau `CLAUDE.md`: file đó có pipeline, q
 | Skill `/gan-nhan` | Đã viết, **chưa chạy trọn trên video mới** |
 | Skill `/viet-kich-ban` | Đã viết, đã chạy thử với "áo giữ nhiệt" (chưa có thông tin sản phẩm, xem mục Bản nháp), **chưa có kịch bản chính thức nào** |
 | Thư viện | 3 bố cục: `daugoidau`, `Vien_xa_bon_cau`, `dao_tia_long_mui`; `performance` còn trống |
+| Đóng gói cho module tìm video | Xong (`script build`), chưa thử với module thật |
 
-60 test đều qua ở lần chạy cuối.
+Ngày 18/12/2026 chia code thành `analysis/` và `writing/`, gộp lệnh về `python -m video2context`. 78 test đều qua. Máy Mac cần chạy lại `pip install -r requirements.txt` sau khi lấy code mới.
 
 ## Những điều người dùng đã chốt
 - Nhãn hình gán theo hình; riêng `cta` và `trust` theo lời thoại. 65 cảnh của 3 video không còn cảnh nào chưa chắc.
@@ -72,12 +73,21 @@ Người dùng thấy "tạm được". Bố cục `dao_tia_long_mui`, khoảng 
 7. (bỏ câu giá vì chưa có giá)
 8. Cả nhà bấm vào giỏ hàng, chọn đúng size rồi đặt nha
 
+Ngày 18/12/2026 đã đóng gói bản nháp này (có sửa câu 5) vào `products/ao_giu_nhiet/ban_giao/dao_tia_long_mui/`, làm tay vì chưa có `info.json`. Có thông tin thật thì ghi `info.json`, `kich_ban/`, rồi `script build` sẽ ghi đè gói này.
+
 ## Git
 - Remote: `git@github.com:datdt2000/Module_Video2Context.git`, nhánh `main`, push qua SSH đã chạy được.
 - Code đến cuối ngày 17/12/2026 đã được push; kiểm tra bằng `git status` và `git log origin/main..main`.
 - `library/` và `labels/` có chép lời thoại của video mẫu: cân nhắc nếu repo để công khai.
 
 ## Môi trường
+Máy Windows (từ 18/12/2026, i5-9300H, RAM 16GB):
+- Python 3.11.9 cài bằng winget. Remote trên máy này dùng HTTPS, chưa thử push.
+- Bước 1-6 đã chạy với 2 video trên: số cut khớp thư viện, số tiếng lệch 1 ở vài câu do khác bản whisper, nên chưa ghi đè `library/`.
+- `pywhispercpp` dùng 1.3.0 trên Windows vì bản 1.2.0 thiếu `whisper.dll`; Mac vẫn 1.2.0, nên lời thoại máy nghe có thể khác nhau chút ít.
+- Đã có video và `output/` của `dao_tia_long_mui`, `Vien_xa_bon_cau`; chưa có `daugoidau`.
+
+Máy Mac:
 - `.venv` dùng Python 3.11 do `uv` cài tại `~/.local/share/uv/python/`; xoá thư mục đó thì `.venv` hỏng. Bản thân `uv` chỉ nằm trong thư mục tạm, nhưng `.venv` có sẵn `pip`.
 - `.venv` có cả `opencv-python` và `opencv-python-headless` cùng phiên bản; gói headless là thừa, hiện không gây lỗi.
 - Homebrew không cài được ffmpeg và whisper.cpp vì Command Line Tools quá cũ so với macOS 15.

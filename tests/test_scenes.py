@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import pytest
 
-from video2context import scenes
+from video2context.analysis import scenes
 
 FPS = 25
 SIZE = (160, 240)  # rộng, cao

@@ -1,8 +1,8 @@
 """Bước 3 và phần kiểm tra của bước 4: chuẩn bị ảnh + lời thoại để gán nhãn, rồi soát file nhãn.
 
-Chạy: PYTHONPATH=src python -m video2context.labeling prepare <tên>
-      PYTHONPATH=src python -m video2context.labeling check <tên> [--file labels.new.json]
-      PYTHONPATH=src python -m video2context.labeling compare <tên>
+Chạy: python -m video2context labeling prepare <tên>
+      python -m video2context labeling check <tên> [--file labels.new.json]
+      python -m video2context labeling compare <tên>
 `prepare` ghi output/<tên>/frames/page_XX.jpg và in lời thoại từng cảnh. Mốc thời gian theo file gốc.
 File nhãn nằm ở labels/<tên>/.
 Việc gán nhãn do skill .claude/skills/gan-nhan thực hiện.
@@ -15,8 +15,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from video2context.common import LABELS, load
-from video2context.scenes import FULL_FRAME, crop_rows
+from video2context.analysis.scenes import FULL_FRAME, crop_rows, save_image
+from video2context.common import LABELS, add_folders, load
 
 # Bỏ đầu cảnh vì khung hình loé ở chỗ cắt được gộp vào cảnh sau
 POSITIONS = (0.3, 0.6, 0.9)
@@ -69,8 +69,7 @@ def save_pages(video: Path, scenes: dict, folder: Path, width=250, columns=2, ma
             page.append(np.zeros_like(cells[0]))
         rows = [np.hstack(page[i : i + columns]) for i in range(0, len(page), columns)]
         path = folder / f"page_{len(paths) + 1:02d}.jpg"
-        if not cv2.imwrite(str(path), np.vstack(rows)):
-            raise OSError(f"Không ghi được ảnh: {path}")
+        save_image(path, np.vstack(rows))
         paths.append(path)
     return paths
 
@@ -107,9 +106,7 @@ def main(argv=None) -> int:
     parser.add_argument("action", choices=("prepare", "check", "compare"))
     parser.add_argument("name", help="tên video, không có đuôi")
     parser.add_argument("--file", default="labels.json", help="file nhãn cần kiểm tra (check)")
-    parser.add_argument("--input", type=Path, default=Path("input"))
-    parser.add_argument("--output", type=Path, default=Path("output"))
-    parser.add_argument("--labels", type=Path, default=Path("labels"))
+    add_folders(parser, "input", "output", "labels")
     args = parser.parse_args(argv)
     folder, label_folder = args.output / args.name, args.labels / args.name
 
