@@ -2,7 +2,34 @@
 
 Dành cho phiên Claude mới. Đọc sau `CLAUDE.md`: file đó có pipeline, quy ước, thư mục và lệnh chạy; file này ghi trạng thái, lý do và những điều chưa xong.
 
+## Bắt đầu lại trên MacBook (viết ngày 18/12/2026)
+Phiên trước làm trên máy Windows. Trên Mac, chạy từ thư mục gốc project:
+```
+git status
+git pull
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
+python -m video2context -h
+```
+- `git status` còn thay đổi chưa commit thì hỏi người dùng trước khi `git pull`.
+- Kết quả mong đợi: 78 test qua. Code mới **chưa từng chạy trên Mac**.
+- `pip install` lỗi ở dòng `-e .`: chạy tạm bằng `PYTHONPATH=src python -m video2context <lệnh>`.
+- Lệnh kiểu cũ (`python -m video2context.scenes`...) không còn; bảng lệnh mới ở `CLAUDE.md`.
+- Mở Claude Code ngay trong thư mục project thì mới có `/gan-nhan` và `/viet-kich-ban`.
+- `input/`, `output/`, `models/` không có trong git. Mac là máy đã chạy 3 video cũ, kiểm tra xem các thư mục này còn không trước khi chạy lại.
+
+**Việc đang chờ người dùng**
+1. Thông tin thật về áo giữ nhiệt: chất vải, size, màu, giá, khách mua, kết quả mặc thật, kiểm nghiệm, quay được gì. Có rồi thì viết `info.json` → `kich_ban/` → `script build`.
+2. Video mới để thêm bố cục, nên khác kênh và khác kiểu mở đầu.
+3. Cảnh 19 của `Vien_xa_bon_cau` (22,2-24,4 giây, xoay viên tẩy, lời "ngon, bổ, rẻ, mấy vợ thử liền nha"): giữ `product_intro` hay đổi sang `cta`. Claude nghiêng về giữ. Đây là chỗ duy nhất khác về nhãn hình khi gán lại 2 video ngày 18/12; các file `.new.json` chỉ có trên máy Windows, không cần chép sang.
+4. "Cụm câu thoại": hiện mẩu máy nghe được ghép thành câu trọn ý, mỗi câu một vai trò. Người dùng chưa nói có cần thêm tầng gom nhiều câu (mở đầu / thân / chốt) không.
+5. Người dùng là người bán hay affiliate, và video sản phẩm lấy từ đâu (xem mục Lấy thông tin sản phẩm).
+6. Module tìm video tìm ở đâu, có định dạng đầu vào riêng không.
+
 ## Người dùng muốn gì
+- Mục tiêu chung (chốt 18/12/2026): video mẫu → cut và câu thoại có nhãn → `library/` → kịch bản cho sản phẩm được chỉ định → bộ `kich_ban.json` + `HUONG_DAN.md` mang sang module tìm video.
+- Dự tính làm 20-30 sản phẩm mỗi ngày, nên muốn tự động hoá dần.
 - Phân tích video quảng cáo mẫu thành bố cục, gom thành thư viện (`library/`).
 - Khi có sản phẩm mới: chọn 5-6 bố cục, mỗi bố cục viết một kịch bản.
 - **Ưu tiên hiện tại: làm giàu thư viện.** Sắp tới đưa vào thêm 10-20 video TikTok **quay màn hình**, nhiều ngành hàng và nhiều kiểu bố cục. Video gắn giỏ hàng không mở được trên web và không có nút tải, nên đã thống nhất cứ quay màn hình. Chỉ dùng nội bộ để xây kịch bản, không đăng lại.
@@ -56,6 +83,12 @@ Claude tự thêm, người dùng chưa nhận xét: nhãn hình `cta` chỉ tí
 3. Chạy `/viet-kich-ban` với một sản phẩm thật.
 4. Điền `performance` khi có số liệu.
 
+## Lấy thông tin sản phẩm (mới bàn, chưa làm)
+Người dùng hỏi về tool lấy thông tin từ Shopee, TikTok. Hướng đã đề xuất, người dùng chưa chốt:
+- Không cào tự động: điều khoản affiliate của Shopee Singapore cấm robot và cào dữ liệu (chưa tìm được bản Việt Nam), và không viết phần lách chặn bot.
+- Chụp màn hình từng trang là quá thủ công với 20-30 sản phẩm. Nên đọc theo lô: người bán xuất Excel từ trang quản lý shop; affiliate xin bảng thông tin từ shop hoặc xin API chính thức. Cần một file thật để thiết kế.
+- Nên chạy trọn quy trình với 3-5 sản phẩm trước. Chỗ nghẽn có thể là hình quay: kịch bản áo giữ nhiệt có 13/19 cảnh phải quay đúng sản phẩm.
+
 ## Đề xuất cải tiến đang để lại
 Người dùng trả lời "chưa cần" ngày 17/12/2026, vì đang ưu tiên thêm video. Có thể nhắc lại sau, đừng tự làm:
 - `script.py` báo lỗi khi câu quá ngắn: giữ mỗi câu trong khoảng 0,85-1,2 lần số tiếng của mẫu (hiện chỉ chặn dài hơn 1,3 lần).
@@ -76,13 +109,13 @@ Người dùng thấy "tạm được". Bố cục `dao_tia_long_mui`, khoảng 
 Ngày 18/12/2026 đã đóng gói bản nháp này (có sửa câu 5) vào `products/ao_giu_nhiet/ban_giao/dao_tia_long_mui/`, làm tay vì chưa có `info.json`. Có thông tin thật thì ghi `info.json`, `kich_ban/`, rồi `script build` sẽ ghi đè gói này.
 
 ## Git
-- Remote: `git@github.com:datdt2000/Module_Video2Context.git`, nhánh `main`, push qua SSH đã chạy được.
-- Code đến cuối ngày 17/12/2026 đã được push; kiểm tra bằng `git status` và `git log origin/main..main`.
+- Remote: `git@github.com:datdt2000/Module_Video2Context.git`, nhánh `main`. Mac push qua SSH, Windows push qua HTTPS, cả hai đã chạy được.
+- Code đến cuối ngày 18/12/2026 đã được push; kiểm tra bằng `git status` và `git log origin/main..main`.
 - `library/` và `labels/` có chép lời thoại của video mẫu: cân nhắc nếu repo để công khai.
 
 ## Môi trường
 Máy Windows (từ 18/12/2026, i5-9300H, RAM 16GB):
-- Python 3.11.9 cài bằng winget. Remote trên máy này dùng HTTPS, chưa thử push.
+- Python 3.11.9 cài bằng winget.
 - Bước 1-6 đã chạy với 2 video trên: số cut khớp thư viện, số tiếng lệch 1 ở vài câu do khác bản whisper, nên chưa ghi đè `library/`.
 - `pywhispercpp` dùng 1.3.0 trên Windows vì bản 1.2.0 thiếu `whisper.dll`; Mac vẫn 1.2.0, nên lời thoại máy nghe có thể khác nhau chút ít.
 - Đã có video và `output/` của `dao_tia_long_mui`, `Vien_xa_bon_cau`; chưa có `daugoidau`.
