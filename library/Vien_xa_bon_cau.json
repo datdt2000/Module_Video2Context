@@ -12,7 +12,7 @@
   "opening_role": "problem",
   "duration": 24.8,
   "shot_count": 20,
-  "words_per_second": 4.1,
+  "words_per_second": 5.1,
   "beats": [
     {
       "order": 1,
@@ -22,7 +22,7 @@
       "start_percent": 0.0,
       "percent": 13.1,
       "seconds": 3.2,
-      "words": 16,
+      "words": 18,
       "shot_count": 3,
       "shots": [
         {
@@ -90,7 +90,7 @@
       "start_percent": 26.2,
       "percent": 22.8,
       "seconds": 5.6,
-      "words": 16,
+      "words": 28,
       "shot_count": 5,
       "shots": [
         {
@@ -142,7 +142,7 @@
       "start_percent": 53.1,
       "percent": 11.2,
       "seconds": 2.8,
-      "words": 11,
+      "words": 14,
       "shot_count": 2,
       "shots": [
         {
@@ -166,7 +166,7 @@
       "start_percent": 64.3,
       "percent": 21.2,
       "seconds": 5.2,
-      "words": 18,
+      "words": 28,
       "shot_count": 4,
       "shots": [
         {
@@ -200,7 +200,7 @@
       "start_percent": 85.5,
       "percent": 5.9,
       "seconds": 1.5,
-      "words": 10,
+      "words": 8,
       "shot_count": 3,
       "shots": [
         {

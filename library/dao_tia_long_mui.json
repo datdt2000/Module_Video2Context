@@ -12,7 +12,7 @@
   "opening_role": "curiosity",
   "duration": 23.3,
   "shot_count": 20,
-  "words_per_second": 4.8,
+  "words_per_second": 5.2,
   "beats": [
     {
       "order": 1,
@@ -22,7 +22,7 @@
       "start_percent": 0.0,
       "percent": 21.5,
       "seconds": 5.0,
-      "words": 25,
+      "words": 30,
       "shot_count": 4,
       "shots": [
         {
@@ -56,7 +56,7 @@
       "start_percent": 21.5,
       "percent": 19.5,
       "seconds": 4.6,
-      "words": 21,
+      "words": 23,
       "shot_count": 3,
       "shots": [
         {
@@ -86,7 +86,7 @@
       "start_percent": 41.1,
       "percent": 18.2,
       "seconds": 4.2,
-      "words": 19,
+      "words": 22,
       "shot_count": 5,
       "shots": [
         {
@@ -169,7 +169,7 @@
       "start_percent": 76.3,
       "percent": 7.9,
       "seconds": 1.9,
-      "words": 8,
+      "words": 9,
       "shot_count": 2,
       "shots": [
         {
@@ -193,7 +193,7 @@
       "start_percent": 84.2,
       "percent": 6.6,
       "seconds": 1.6,
-      "words": 7,
+      "words": 6,
       "shot_count": 1,
       "shots": [
         {

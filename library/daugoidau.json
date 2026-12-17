@@ -13,7 +13,7 @@
   "opening_role": "problem",
   "duration": 35.4,
   "shot_count": 25,
-  "words_per_second": 3.8,
+  "words_per_second": 5.4,
   "beats": [
     {
       "order": 1,
@@ -23,7 +23,7 @@
       "start_percent": 0.0,
       "percent": 5.7,
       "seconds": 2.0,
-      "words": 9,
+      "words": 10,
       "shot_count": 2,
       "shots": [
         {
@@ -47,7 +47,7 @@
       "start_percent": 5.7,
       "percent": 6.8,
       "seconds": 2.4,
-      "words": 12,
+      "words": 13,
       "shot_count": 2,
       "shots": [
         {
@@ -71,7 +71,7 @@
       "start_percent": 12.6,
       "percent": 15.5,
       "seconds": 5.5,
-      "words": 14,
+      "words": 28,
       "shot_count": 4,
       "shots": [
         {
@@ -105,7 +105,7 @@
       "start_percent": 28.1,
       "percent": 11.8,
       "seconds": 4.2,
-      "words": 17,
+      "words": 23,
       "shot_count": 3,
       "shots": [
         {
@@ -134,7 +134,7 @@
       "start_percent": 39.8,
       "percent": 10.2,
       "seconds": 3.6,
-      "words": 15,
+      "words": 21,
       "shot_count": 2,
       "shots": [
         {
@@ -182,7 +182,7 @@
       "start_percent": 55.7,
       "percent": 12.0,
       "seconds": 4.2,
-      "words": 18,
+      "words": 25,
       "shot_count": 3,
       "shots": [
         {
@@ -211,7 +211,7 @@
       "start_percent": 67.7,
       "percent": 8.2,
       "seconds": 2.9,
-      "words": 10,
+      "words": 15,
       "shot_count": 1,
       "shots": [
         {
@@ -230,7 +230,7 @@
       "start_percent": 75.9,
       "percent": 10.6,
       "seconds": 3.7,
-      "words": 9,
+      "words": 20,
       "shot_count": 2,
       "shots": [
         {
@@ -254,7 +254,7 @@
       "start_percent": 86.4,
       "percent": 10.6,
       "seconds": 3.8,
-      "words": 15,
+      "words": 21,
       "shot_count": 3,
       "shots": [
         {
@@ -283,7 +283,7 @@
       "start_percent": 97.1,
       "percent": 2.9,
       "seconds": 1.0,
-      "words": 5,
+      "words": 4,
       "shot_count": 1,
       "shots": [
         {

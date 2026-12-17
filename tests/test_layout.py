@@ -5,6 +5,10 @@ import pytest
 from video2context import layout
 from video2context.common import load, save
 
+# câu 1 nói 8 tiếng, câu 2 nói 2 tiếng, câu 3 nói 5 tiếng; `text` trong voice() ngắn hơn vì đã chép gọn
+SEGMENTS = [{"start": 1.0, "end": 4.2, "text": "a b c d e f g h"}, {"start": 4.2, "end": 5.0, "text": "a b c d"},
+            {"start": 5.0, "end": 11.0, "text": "a b c d e"}]
+
 
 def scenes():
     return {"scenes": [{"id": 1, "start": 1.0, "end": 3.0}, {"id": 2, "start": 3.0, "end": 4.0},
@@ -27,7 +31,7 @@ def voice():
 
 
 def test_layout_keeps_every_shot_once_and_uses_relative_time():
-    result = layout.build_layout(structure(), voice())
+    result = layout.build_layout(structure(), voice(), SEGMENTS)
     assert [b["shot_count"] for b in result["beats"]] == [2, 0, 1]
     assert sum(b["shot_count"] for b in result["beats"]) == result["shot_count"]
     assert (result["beats"][0]["start_percent"], result["beats"][0]["percent"]) == (0.0, 32.0)
@@ -40,7 +44,7 @@ def test_layout_keeps_every_shot_once_and_uses_relative_time():
 def test_optional_and_narrator_reach_the_library():
     data = voice()
     data["utterances"][1]["optional"] = True
-    result = layout.build_layout(structure(), data)
+    result = layout.build_layout(structure(), data, SEGMENTS)
     assert [b["optional"] for b in result["beats"]] == [False, True, False]
     assert result["narrator"] == "x"
     assert "2 (bỏ được)" in layout.render_index([result])
@@ -49,11 +53,17 @@ def test_optional_and_narrator_reach_the_library():
 
 
 def test_novelties_compare_with_rest_of_library():
-    old = layout.build_layout(structure(), voice())
+    old = layout.build_layout(structure(), voice(), SEGMENTS)
     assert layout.novelties(old, [old]) == []
     data = voice()
     data["utterances"][0]["role"] = "warning"
-    assert len(layout.novelties(layout.build_layout(structure(), data), [old])) == 2
+    assert len(layout.novelties(layout.build_layout(structure(), data, SEGMENTS), [old])) == 2
+
+
+def test_words_come_from_what_was_really_spoken():
+    result = layout.build_layout(structure(), voice(), SEGMENTS)
+    assert [b["words"] for b in result["beats"]] == [8, 2, 5]
+    assert result["words_per_second"] == 1.6
 
 
 def test_shot_without_speech_goes_to_nearest_line():
@@ -78,6 +88,7 @@ def test_bad_utterance_is_reported(index, change):
 
 def test_build_writes_library_and_keeps_performance(tmp_path, capsys):
     for kind, name, data in (("output", "scenes", scenes()), ("output", "structure", structure()),
+                             ("output", "transcript", {"segments": SEGMENTS}),
                              ("labels", "voice_roles", voice())):
         save(tmp_path / kind / "a" / f"{name}.json", data)
     command = ["build", "a", *(x for k in ("output", "labels", "library") for x in (f"--{k}", str(tmp_path / k)))]

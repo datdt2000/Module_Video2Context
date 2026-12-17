@@ -2,7 +2,7 @@
 
 Chạy: PYTHONPATH=src python -m video2context.layout check <tên> [--file voice_roles.new.json]
       PYTHONPATH=src python -m video2context.layout build <tên> [<tên> ...]
-Cần có output/<tên>/structure.json (bước 5) và labels/<tên>/voice_roles.json (skill gan-nhan).
+Cần có output/<tên>/structure.json (bước 5), transcript.json (bước 2) và labels/<tên>/voice_roles.json (skill gan-nhan).
 Kết quả: library/<tên>.json và library/index.md. Trường `performance` do người dùng điền, chạy lại vẫn được giữ.
 """
 
@@ -59,10 +59,24 @@ def assign_shots(shots: list[dict], lines: list[dict]) -> dict[int, list[dict]]:
     return groups
 
 
-def build_layout(structure: dict, voice: dict, performance: dict | None = None) -> dict:
+def spoken_words(line: dict, segments: list[dict]) -> int:
+    """Số tiếng thật sự được nói trong câu, đếm từ bản máy nghe vì `text` đã được chép gọn lại.
+
+    Mẩu lời thoại vắt qua hai câu thì chia số tiếng theo phần thời gian chồng lên.
+    """
+    total = 0.0
+    for s in segments:
+        overlap = min(s["end"], line["end"]) - max(s["start"], line["start"])
+        if overlap > 0:
+            total += len(s["text"].split()) * overlap / (s["end"] - s["start"])
+    return max(1, round(total))
+
+
+def build_layout(structure: dict, voice: dict, segments: list[dict], performance: dict | None = None) -> dict:
     origin, duration, info = structure["source_offset"], structure["duration"], voice["layout"]
     lines = [{**u, "start": max(0.0, u["start"] - origin), "end": min(duration, u["end"] - origin)}
              for u in voice["utterances"]]
+    counts = {u["id"]: spoken_words(u, segments) for u in voice["utterances"]}
     groups = assign_shots(structure["scenes"], lines)
     beats = []
     for u in lines:
@@ -76,7 +90,7 @@ def build_layout(structure: dict, voice: dict, performance: dict | None = None) 
             "start_percent": round(u["start"] / duration * 100, 1),
             "percent": round(seconds / duration * 100, 1),
             "seconds": round(seconds, 1),
-            "words": len(u["text"].split()),
+            "words": counts[u["id"]],
             "shot_count": len(groups[u["id"]]),  # 0: câu ngắn, nói tiếp trên hình của câu kề bên
             "shots": [{"label": s["label"], "seconds": round(s["end"] - s["start"], 1), "example": s["visual"]}
                       for s in groups[u["id"]]],
@@ -85,7 +99,6 @@ def build_layout(structure: dict, voice: dict, performance: dict | None = None) 
         if u.get("uncertain"):
             beat["uncertain"] = True
         beats.append(beat)
-    words = sum(b["words"] for b in beats)
     return {
         "id": Path(structure["video"]).stem,
         "name": info["name"],
@@ -96,7 +109,7 @@ def build_layout(structure: dict, voice: dict, performance: dict | None = None) 
         "opening_role": beats[0]["role"],
         "duration": round(duration, 1),
         "shot_count": structure["shot_count"],
-        "words_per_second": round(words / sum(u["end"] - u["start"] for u in lines), 1),
+        "words_per_second": round(sum(counts.values()) / sum(u["end"] - u["start"] for u in lines), 1),
         "beats": beats,
         "source": {"video": structure["video"], "product": info["product"], "category": info["category"]},
         "performance": performance or dict(NO_PERFORMANCE),
@@ -175,7 +188,9 @@ def main(argv=None) -> int:
         try:
             voice, scenes = load(args.labels / name / source), load(folder / "scenes.json")
             problems = find_problems(scenes, voice)
-            structure = load(folder / "structure.json") if args.action == "build" and not problems else None
+            building = args.action == "build" and not problems
+            structure = load(folder / "structure.json") if building else None
+            segments = load(folder / "transcript.json")["segments"] if building else []
             if structure and structure["shot_count"] != len(scenes["scenes"]):
                 problems = ["structure.json đã cũ, chạy lại bước 5"]
         except (OSError, ValueError) as error:
@@ -187,15 +202,15 @@ def main(argv=None) -> int:
             unsure = [u["id"] for u in voice["utterances"] if u.get("uncertain")]
             print(f"{name}/{source}: hợp lệ, {len(voice['utterances'])} câu, chưa chắc: {unsure or 'không có'}")
         else:
-            ready.append((name, structure, voice))
+            ready.append((name, structure, voice, segments))
     if args.action == "check" or not ready:
         return int(failed)
 
-    for name, structure, voice in ready:
+    for name, structure, voice, segments in ready:
         path = args.library / f"{name}.json"
         is_new = not path.is_file()
         kept = None if is_new else load(path).get("performance")
-        layout = build_layout(structure, voice, kept)
+        layout = build_layout(structure, voice, segments, kept)
         save(path, layout)
         print(f"Đã ghi {path}: {len(layout['beats'])} câu, {layout['shot_count']} cut")
         if is_new:
