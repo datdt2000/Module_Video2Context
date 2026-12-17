@@ -11,7 +11,7 @@ Yêu cầu: $ARGUMENTS
 Chạy mọi lệnh từ thư mục gốc project, sau `source .venv/bin/activate`. Trước khi viết, đọc [cach-viet.md](cach-viet.md): các quy tắc và cách viết người dùng đã duyệt. Khi file đó khác với file này thì theo file đó, trừ mục "Không bịa".
 
 ## 1. Thông tin sản phẩm
-File: `products/<ten-khong-dau>.json`, các trường theo `products/_template.json`.
+File: `products/<ten-khong-dau>/info.json`, các trường theo `products/_template.json`.
 
 | Trường | Nội dung |
 |---|---|
@@ -49,7 +49,7 @@ Cho người dùng xem danh sách bố cục định dùng, lý do từng cái, 
 
 **Không bịa.** Kết quả, con số, giá, bằng chứng, lời khen, trải nghiệm chỉ lấy từ file sản phẩm. Thiếu thì bỏ câu "bỏ được" và ghi lý do; thiếu cho câu chính thì không dùng bố cục đó. `experience` là `null` thì không viết như người nói đã tự dùng. Với mỹ phẩm, thực phẩm, đồ sức khoẻ: không nói "chữa khỏi", "dứt điểm", không hứa chắc kết quả; câu nào gần mức đó thì đưa vào `to_confirm`.
 
-Ghi mỗi kịch bản vào `scripts/<sản phẩm>/<id bố cục>.json`. File đã có thì thêm `-2`, `-3`; không ghi đè, trừ khi người dùng đang nhờ sửa chính kịch bản đó.
+Ghi mỗi kịch bản vào `products/<sản phẩm>/kich_ban/<id bố cục>.json`. File đã có thì thêm `-2`, `-3`; không ghi đè, trừ khi người dùng đang nhờ sửa chính kịch bản đó.
 ```json
 {
   "layout_id": "id của bố cục",
@@ -70,7 +70,7 @@ PYTHONPATH=src python -m video2context.script build "<sản phẩm>"
 ```
 Có lỗi thì sửa kịch bản, không sửa thư viện hay thông tin sản phẩm cho qua. Lệnh chỉ soát được cấu trúc, độ dài, chép lại và thiếu thông tin; **tự đọc lại** xem có ý nào không nằm trong file sản phẩm.
 
-Báo cho người dùng: lời thoại đầy đủ từng kịch bản, câu đã bỏ và lý do, điều cần xác nhận, đường dẫn `scripts/<sản phẩm>/index.md`.
+Báo cho người dùng: lời thoại đầy đủ từng kịch bản, câu đã bỏ và lý do, điều cần xác nhận, đường dẫn `products/<sản phẩm>/kich_ban/index.md`.
 
 ## 5. Đề xuất cải tiến skill (làm mỗi lần chạy)
 Người dùng muốn skill này được bổ sung dần. Cuối mỗi lần chạy, xem có dấu hiệu nào sau đây không:

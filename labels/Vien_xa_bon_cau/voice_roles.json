@@ -1,0 +1,102 @@
+{
+  "labeled_by": "claude (bản thử, text chép lại theo nghĩa)",
+  "layout": {
+    "name": "Nhắc đi nhắc lại kết quả",
+    "summary": "Vấn đề thường ngày → rủ mua nhưng chưa nói rõ là gì → kết quả → công dụng → giá → lặp lại kết quả → rủ dùng thử.",
+    "product": "Viên tẩy bồn cầu",
+    "category": "Đồ gia dụng",
+    "narrator": "Người nội trợ kể chuyện nhà mình, xưng 'em', gọi người xem là 'mấy vợ', giọng rủ rê vui vẻ",
+    "best_for": "Sản phẩm giá rẻ, dùng hằng ngày, tác dụng nhìn thấy ngay",
+    "needs": [
+      "Cảnh quay vấn đề",
+      "Tác dụng nhìn thấy được trên hình",
+      "Cận cảnh sản phẩm và bao bì"
+    ]
+  },
+  "utterances": [
+    {
+      "id": 1,
+      "start": 0.37,
+      "end": 3.61,
+      "role": "problem",
+      "text": "Ngày nào mình chả phải đi, thế mà lại để cái toilet có mùi khó chịu",
+      "cue": "Nhắc một việc ai cũng làm hằng ngày rồi chỉ ra điều khó chịu trong đó"
+    },
+    {
+      "id": 2,
+      "start": 3.61,
+      "end": 5.0,
+      "role": "cta",
+      "secondary_role": "curiosity",
+      "text": "Mấy vợ sắm ngay cái này cho em",
+      "cue": "Rủ mua ngay từ đầu nhưng chỉ nói 'cái này', không nói rõ là gì, để người xem tò mò"
+    },
+    {
+      "id": 3,
+      "start": 5.0,
+      "end": 6.86,
+      "role": "result",
+      "text": "Nhà vệ sinh lúc nào cũng thơm thoang thoảng",
+      "cue": "Tả trạng thái dễ chịu sau khi có sản phẩm"
+    },
+    {
+      "id": 4,
+      "start": 6.86,
+      "end": 12.5,
+      "role": "benefits",
+      "text": "Viên thả này thơm, mỗi lần xả nó cuốn trôi vết bẩn, làm sạch bồn cầu",
+      "cue": "Nói sản phẩm tác động thế nào và đem lại gì"
+    },
+    {
+      "id": 5,
+      "start": 12.5,
+      "end": 13.52,
+      "role": "reason_to_buy",
+      "text": "Giá thì nhỏ xíu à",
+      "cue": "Chen một câu về giá rẻ",
+      "optional": true
+    },
+    {
+      "id": 6,
+      "start": 13.52,
+      "end": 16.3,
+      "role": "sensation",
+      "text": "Xài xong, vô toilet là có ngay mùi thơm dễ chịu",
+      "cue": "Tả cảm giác ngay khi bước vào dùng",
+      "optional": true
+    },
+    {
+      "id": 7,
+      "start": 16.3,
+      "end": 21.54,
+      "role": "result",
+      "text": "Từ ngày xài cái này em không phải chà toilet thường xuyên, 2 tuần mới chà một lần",
+      "cue": "So trước và sau bằng một con số: đỡ được bao nhiêu công sức"
+    },
+    {
+      "id": 8,
+      "start": 21.54,
+      "end": 23.0,
+      "role": "result",
+      "text": "Mà nhà vệ sinh lúc nào cũng thơm thoang thoảng",
+      "cue": "Lặp lại kết quả chính"
+    },
+    {
+      "id": 9,
+      "start": 23.0,
+      "end": 23.6,
+      "role": "reason_to_buy",
+      "text": "Ngon, bổ, rẻ",
+      "cue": "Chốt lý do mua trong vài chữ",
+      "optional": true
+    },
+    {
+      "id": 10,
+      "start": 23.6,
+      "end": 25.0,
+      "role": "cta",
+      "text": "Mấy vợ thử liền nha",
+      "cue": "Rủ dùng thử, giọng nhẹ nhàng"
+    }
+  ]
+}

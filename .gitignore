@@ -9,4 +9,6 @@ models/
 input/*
 !input/.gitkeep
 output/*
+# nhãn mới đang chờ duyệt
+labels/*/*.new.json
 !output/.gitkeep

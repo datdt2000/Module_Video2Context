@@ -4,6 +4,7 @@ import pytest
 from test_scenes import make_video
 
 from video2context import labeling, scenes
+from video2context.common import load
 
 
 def good_labels(count):
@@ -27,7 +28,14 @@ def project(tmp_path):
 
 def run(project, action, *extra):
     root = project.parent.parent
-    return labeling.main([action, project.name, "--input", str(root / "input"), "--output", str(root / "output"), *extra])
+    paths = [x for k in ("input", "output", "labels") for x in (f"--{k}", str(root / k))]
+    return labeling.main([action, project.name, *paths, *extra])
+
+
+def labels_of(project):
+    folder = project.parent.parent / "labels" / project.name
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
 
 
 @pytest.mark.parametrize("length", [1, 2, 8, 100])
@@ -46,14 +54,14 @@ def test_prepare_writes_pages_and_speech_for_each_scene(project, capsys):
 
 
 def test_prepare_never_points_at_existing_labels(project, capsys):
-    (project / "labels.json").write_text("{}", encoding="utf-8")
+    (labels_of(project) / "labels.json").write_text("{}", encoding="utf-8")
     run(project, "prepare")
     out = capsys.readouterr().out
     assert "labels.new.json" in out and "voice_roles.json" in out
 
 
 def test_pages_split_when_too_tall(project):
-    data = labeling.load(project / "scenes.json")
+    data = load(project / "scenes.json")
     video = project.parent.parent / "input" / "Dầu gội.mp4"
     assert len(labeling.save_pages(video, data, project / "frames", max_height=1)) == 2
 
@@ -74,7 +82,7 @@ def test_compare_lists_changed_scenes(project, capsys):
     old, new = good_labels(3), good_labels(3)
     new["scenes"][1]["label"] = "result"
     for name, data in (("labels.json", old), ("labels.new.json", new)):
-        (project / name).write_text(json.dumps(data), encoding="utf-8")
+        (labels_of(project) / name).write_text(json.dumps(data), encoding="utf-8")
     assert run(project, "compare") == 0
     out = capsys.readouterr().out
     assert "Trùng 2/3" in out and "cảnh 2: problem -> result" in out

@@ -3,6 +3,7 @@ import json
 import pytest
 
 from video2context import layout
+from video2context.common import load, save
 
 
 def scenes():
@@ -76,17 +77,16 @@ def test_bad_utterance_is_reported(index, change):
 
 
 def test_build_writes_library_and_keeps_performance(tmp_path, capsys):
-    folder = tmp_path / "output" / "a"
-    folder.mkdir(parents=True)
-    for name, data in (("scenes", scenes()), ("structure", structure()), ("voice_roles", voice())):
-        (folder / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
-    command = ["build", "a", "--output", str(tmp_path / "output"), "--library", str(tmp_path / "library")]
+    for kind, name, data in (("output", "scenes", scenes()), ("output", "structure", structure()),
+                             ("labels", "voice_roles", voice())):
+        save(tmp_path / kind / "a" / f"{name}.json", data)
+    command = ["build", "a", *(x for k in ("output", "labels", "library") for x in (f"--{k}", str(tmp_path / k)))]
     assert layout.main(command) == 0
     path = tmp_path / "library" / "a.json"
-    saved = layout.load(path)
+    saved = load(path)
     saved["performance"]["views"] = 1000
     path.write_text(json.dumps(saved), encoding="utf-8")
     assert layout.main(command) == 0
-    assert layout.load(path)["performance"]["views"] == 1000
+    assert load(path)["performance"]["views"] == 1000
     assert (tmp_path / "library" / "index.md").is_file()
     assert layout.main([*command[:1], "missing", *command[2:]]) == 1

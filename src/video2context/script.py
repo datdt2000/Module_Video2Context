@@ -3,17 +3,15 @@
 Chạy: PYTHONPATH=src python -m video2context.script product <sản phẩm>   # soát file thông tin sản phẩm
       PYTHONPATH=src python -m video2context.script check <sản phẩm>     # soát mọi kịch bản của sản phẩm
       PYTHONPATH=src python -m video2context.script build <sản phẩm>     # soát rồi ghi bản đọc index.md
-Đầu vào: products/<sản phẩm>.json, scripts/<sản phẩm>/*.json. Phần viết do skill viet-kich-ban thực hiện.
+Đầu vào: products/<sản phẩm>/info.json và products/<sản phẩm>/kich_ban/*.json. Phần viết do skill viet-kich-ban thực hiện.
 """
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
 
-from video2context.layout import ROLES, load
-from video2context.report import number, table
+from video2context.common import ROLES, load, number, table
 
 REQUIRED = ("name", "category", "problem", "features", "usage")
 PRODUCT_KEYS = (*REQUIRED, "audience", "results", "sensation", "price", "offer", "popularity", "proof",
@@ -121,16 +119,15 @@ def length(script: dict, layout: dict) -> float:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Soát và xuất kịch bản")
     parser.add_argument("action", choices=("product", "check", "build"))
-    parser.add_argument("name", help="tên file sản phẩm, không có đuôi")
+    parser.add_argument("name", help="tên thư mục sản phẩm trong products/")
     parser.add_argument("--products", type=Path, default=Path("products"))
-    parser.add_argument("--scripts", type=Path, default=Path("scripts"))
     parser.add_argument("--library", type=Path, default=Path("library"))
     args = parser.parse_args(argv)
-    folder, items = args.scripts / args.name, []
+    folder, items = args.products / args.name / "kich_ban", []
 
     try:
-        product = load(args.products / f"{args.name}.json")
-        problems = [f"{args.name}.json: {p}" for p in product_problems(product)]
+        product = load(args.products / args.name / "info.json")
+        problems = [f"info.json: {p}" for p in product_problems(product)]
         if args.action != "product":
             paths = sorted(folder.glob("*.json"))
             if not paths:
@@ -150,7 +147,7 @@ def main(argv=None) -> int:
         print("\n".join(f"LỖI - {p}" for p in problems), file=sys.stderr)
         return 1
     if args.action == "product":
-        print(f"{args.name}.json: hợp lệ, chưa có: {[k for k in PRODUCT_KEYS if not product[k]] or 'không thiếu gì'}")
+        print(f"{args.name}/info.json: hợp lệ, chưa có: {[k for k in PRODUCT_KEYS if not product[k]] or 'không thiếu gì'}")
         return 0
     for file, script, layout in items:
         print(f"{file}: hợp lệ, {len(script['lines'])} câu, khoảng {number(length(script, layout))}s")

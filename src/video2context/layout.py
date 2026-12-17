@@ -2,38 +2,18 @@
 
 Chạy: PYTHONPATH=src python -m video2context.layout check <tên> [--file voice_roles.new.json]
       PYTHONPATH=src python -m video2context.layout build <tên> [<tên> ...]
-Cần có output/<tên>/structure.json (bước 5) và voice_roles.json (skill gan-nhan).
+Cần có output/<tên>/structure.json (bước 5) và labels/<tên>/voice_roles.json (skill gan-nhan).
 Kết quả: library/<tên>.json và library/index.md. Trường `performance` do người dùng điền, chạy lại vẫn được giữ.
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
-from video2context.report import LABELS, number, table
+from video2context.common import LABELS, ROLES, load, number, save, table
 
-ROLES = {
-    "curiosity": "Gây tò mò",
-    "problem": "Nêu vấn đề",
-    "product_intro": "Giới thiệu sản phẩm",
-    "result": "Khẳng định kết quả",
-    "skepticism": "Từng hoài nghi",
-    "reason_to_buy": "Lý do chọn mua",
-    "proof": "Đưa bằng chứng",
-    "benefits": "Nêu công dụng, đặc điểm",
-    "how_to_use": "Hướng dẫn cách dùng",
-    "sensation": "Cảm nhận khi dùng",
-    "warning": "Cảnh báo",
-    "cta": "Kêu gọi mua",
-    "other": "Khác",
-}
 LAYOUT_KEYS = ("name", "summary", "product", "category", "narrator", "best_for", "needs")
 NO_PERFORMANCE = {"views": None, "likes": None, "orders": None, "note": ""}
-
-
-def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def find_problems(scenes: dict, voice: dict) -> list[str]:
@@ -184,6 +164,7 @@ def main(argv=None) -> int:
     parser.add_argument("names", nargs="+", help="tên video, không có đuôi")
     parser.add_argument("--file", default="voice_roles.json", help="file cần soát (check)")
     parser.add_argument("--output", type=Path, default=Path("output"))
+    parser.add_argument("--labels", type=Path, default=Path("labels"))
     parser.add_argument("--library", type=Path, default=Path("library"))
     args = parser.parse_args(argv)
     source = args.file if args.action == "check" else "voice_roles.json"
@@ -192,7 +173,7 @@ def main(argv=None) -> int:
     for name in args.names:
         folder = args.output / name
         try:
-            voice, scenes = load(folder / source), load(folder / "scenes.json")
+            voice, scenes = load(args.labels / name / source), load(folder / "scenes.json")
             problems = find_problems(scenes, voice)
             structure = load(folder / "structure.json") if args.action == "build" and not problems else None
             if structure and structure["shot_count"] != len(scenes["scenes"]):
@@ -210,13 +191,12 @@ def main(argv=None) -> int:
     if args.action == "check" or not ready:
         return int(failed)
 
-    args.library.mkdir(parents=True, exist_ok=True)
     for name, structure, voice in ready:
         path = args.library / f"{name}.json"
         is_new = not path.is_file()
         kept = None if is_new else load(path).get("performance")
         layout = build_layout(structure, voice, kept)
-        path.write_text(json.dumps(layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        save(path, layout)
         print(f"Đã ghi {path}: {len(layout['beats'])} câu, {layout['shot_count']} cut")
         if is_new:
             others = [load(p) for p in sorted(args.library.glob("*.json")) if p != path]

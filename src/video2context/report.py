@@ -1,27 +1,16 @@
 """Bước 5: ghép cảnh + nhãn + lời thoại thành bố cục và bảng so sánh.
 
 Chạy: PYTHONPATH=src python -m video2context.report daugoidau Vien_xa_bon_cau dao_tia_long_mui
-Cần có output/<tên>/scenes.json, transcript.json và labels.json (nhãn từng cảnh).
-Kết quả: output/<tên>/structure.json và output/comparison.md
+Cần có output/<tên>/scenes.json, transcript.json và labels/<tên>/labels.json (nhãn từng cảnh).
+Kết quả: output/<tên>/structure.json; từ hai video trở lên thì thêm output/comparison.md so sánh các video đó.
 
 Mọi mốc thời gian trong kết quả tính từ đầu đoạn được phân tích, không phải đầu file gốc.
 """
 
 import argparse
-import json
 from pathlib import Path
 
-LABELS = {
-    "hook": "Mở đầu gây chú ý",
-    "problem": "Nêu vấn đề",
-    "product_intro": "Giới thiệu sản phẩm",
-    "how_to_use": "Cách sử dụng",
-    "benefits": "Công dụng, ưu điểm",
-    "result": "Kết quả",
-    "trust": "Tạo niềm tin",
-    "cta": "Kêu gọi mua",
-    "other": "Khác",
-}
+from video2context.common import LABELS, load, number, save, table
 
 
 def voice_for(start: float, end: float, segments: list[dict]) -> str:
@@ -83,15 +72,6 @@ def build_structure(scenes: dict, labels: dict, transcript: dict) -> dict:
     }
 
 
-def number(value) -> str:
-    return "-" if value is None else f"{value:.1f}".replace(".", ",")
-
-
-def table(rows: list[list[str]]) -> str:
-    lines = ["| " + " | ".join(cell.replace("|", "/") for cell in row) + " |" for row in rows]
-    return "\n".join([lines[0], "|" + "---|" * len(rows[0]), *lines[1:]])
-
-
 def render(structures: list[dict]) -> str:
     def row(title, value):
         return [title, *(value(s) for s in structures)]
@@ -136,18 +116,20 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Xuất bố cục video và bảng so sánh")
     parser.add_argument("names", nargs="+", help="tên video, không có đuôi")
     parser.add_argument("--output", type=Path, default=Path("output"))
+    parser.add_argument("--labels", type=Path, default=Path("labels"))
     args = parser.parse_args(argv)
 
     structures = []
     for name in args.names:
         folder = args.output / name
-        data = [json.loads((folder / f"{part}.json").read_text(encoding="utf-8"))
-                for part in ("scenes", "labels", "transcript")]
-        structure = build_structure(*data)
-        (folder / "structure.json").write_text(json.dumps(structure, ensure_ascii=False, indent=2), encoding="utf-8")
+        structure = build_structure(load(folder / "scenes.json"), load(args.labels / name / "labels.json"),
+                                    load(folder / "transcript.json"))
+        save(folder / "structure.json", structure)
+        print(f"Đã ghi {folder / 'structure.json'}")
         structures.append(structure)
-    (args.output / "comparison.md").write_text(render(structures), encoding="utf-8")
-    print(f"Đã ghi {args.output / 'comparison.md'}")
+    if len(structures) > 1:
+        (args.output / "comparison.md").write_text(render(structures), encoding="utf-8")
+        print(f"Đã ghi {args.output / 'comparison.md'}")
     return 0
 
 

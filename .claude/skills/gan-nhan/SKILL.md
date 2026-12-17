@@ -14,7 +14,7 @@ Chạy mọi lệnh từ thư mục gốc project, sau `source .venv/bin/activat
 - Thiếu `output/<tên>/scenes.json`: chạy bước 1 theo `CLAUDE.md`. Video quay màn hình (có giao diện TikTok, thanh trạng thái) cần `--crop`, `--start`, `--end`: đề xuất giá trị và hỏi người dùng trước khi chạy. Video gốc thì không cần tham số.
 - Thiếu `transcript.json`: chạy bước 2 (sau bước 1, vì nó dùng `--start/--end` của bước 1). Nếu lệnh báo khoảng đã đổi thì hỏi người dùng trước khi thêm `--force`.
 - Đã có `scenes.json` thì dùng luôn, không chạy lại bước 1.
-- Đã có `labels.json` mà thiếu `voice_roles.json` (hoặc ngược lại): chỉ làm phần còn thiếu. Đã có cả hai: hỏi người dùng muốn gán lại phần nào.
+- Nhãn nằm ở `labels/<tên>/`. Đã có `labels.json` mà thiếu `voice_roles.json` (hoặc ngược lại): chỉ làm phần còn thiếu. Đã có cả hai: hỏi người dùng muốn gán lại phần nào.
 
 ## 2. Lấy ảnh và lời thoại
 ```
@@ -22,7 +22,7 @@ PYTHONPATH=src python -m video2context.labeling prepare "<tên>"
 ```
 Dùng Read mở **tất cả** các trang ảnh mà lệnh in ra. Mỗi ô là một cảnh, gồm 3 ảnh theo thứ tự thời gian. Lệnh cũng in lời thoại chồng lên từng cảnh; câu vắt qua hai cảnh sẽ hiện ở cả hai.
 
-Không mở nhãn cũ của video đang gán (`labels*.json`, `voice_roles*.json`, `structure.json`, `comparison.md`, `voice_roles.md`, `library/`): nhãn cũ sẽ làm lệch kết quả.
+Không mở nhãn cũ của video đang gán (thư mục `labels/<tên>/`, các file `.bak.json`, `structure.json`, `comparison.md`, `voice_roles.md`, `library/`): nhãn cũ sẽ làm lệch kết quả.
 
 ## 3. Gán nhãn hình
 Mỗi cảnh đúng một nhãn. Xét theo thứ tự:
@@ -129,10 +129,10 @@ Nếu có file `.new.json`: với nhãn hình, chạy `PYTHONPATH=src python -m 
 
 Khi `labels.json` và `voice_roles.json` đều là bản chính:
 ```
-PYTHONPATH=src python -m video2context.report <tên mọi video đã có labels.json>
+PYTHONPATH=src python -m video2context.report "<tên>"
 PYTHONPATH=src python -m video2context.layout build "<tên>"
 ```
-Lệnh `report` ghi lại toàn bộ `output/comparison.md` nên phải đủ tên. Lệnh `build` giữ nguyên trường `performance` người dùng đã điền.
+Muốn bảng so sánh thì chạy `report` với 2-5 tên video; kết quả ở `output/comparison.md`. Lệnh `build` giữ nguyên trường `performance` người dùng đã điền.
 
 ## 6. Báo cáo cho người dùng
 Lấy mọi con số từ `library/<tên>.json` và `structure.json`, không tự đếm:

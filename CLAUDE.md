@@ -6,10 +6,10 @@ Phân tích một hoặc nhiều video (chủ yếu là quảng cáo) thành b�
 1. Tìm cảnh (xong, `scenes.py`): điểm khác biệt của PySceneDetect, so với trung vị các frame xung quanh
 2. Lời thoại kèm mốc thời gian (xong, `transcribe.py`): whisper.cpp qua gói `pywhispercpp`, model small; chỉ nghe trong khoảng `--start/--end` của bước 1, nên chạy bước 1 trước
 3. Lấy 3 ảnh mỗi cảnh (xong, `labeling.py prepare`): OpenCV, ghi `output/<tên>/frames/`
-4. Gán nhãn hình từng cảnh và vai trò từng câu thoại: skill `/gan-nhan <tên>`, ghi `labels.json` và `voice_roles.json` trong `output/<tên>/` (đã có thì ghi `.new.json`); cần mở Claude Code, chưa có bản chạy bằng API
-5. Đếm và xuất kết quả (xong, `report.py`): `structure.json` và `output/comparison.md`
+4. Gán nhãn hình từng cảnh và vai trò từng câu thoại: skill `/gan-nhan <tên>`, ghi `labels.json` và `voice_roles.json` trong `labels/<tên>/` (đã có thì ghi `.new.json`); cần mở Claude Code, chưa có bản chạy bằng API
+5. Đếm và xuất kết quả (xong, `report.py`): `output/<tên>/structure.json`; chạy với 2-5 video thì thêm `output/comparison.md`
 6. Xuất bố cục mẫu (xong, `layout.py`): `library/<tên>.json` và `library/index.md`
-7. Viết kịch bản cho sản phẩm mới: skill `/viet-kich-ban <sản phẩm>`, đọc `products/<tên>.json` và `library/`, ghi `scripts/<tên>/`; `script.py` soát và xuất `index.md`
+7. Viết kịch bản cho sản phẩm mới: skill `/viet-kich-ban <sản phẩm>`, đọc `products/<tên>/info.json` và `library/`, ghi `products/<tên>/kich_ban/`; `script.py` soát và xuất `index.md`
 
 Mục đích cuối: gom thư viện bố cục, khi có sản phẩm mới thì chọn 5-6 bố cục để viết kịch bản.
 
@@ -23,17 +23,18 @@ Gán theo hình, riêng `cta` và `trust` theo lời thoại. Quy tắc đầy �
 - Kịch bản không được bịa kết quả, con số, bằng chứng, trải nghiệm: chỉ lấy từ `products/`.
 - Đếm cut bằng code, không để LLM đếm.
 - Một phần có thể bắt đầu giữa cảnh (video quay một cú máy); không giả định ranh giới phần luôn trùng với cut.
-- Lưu kết quả từng bước vào `output/<tên video>/`, có rồi thì không chạy lại.
+- Thứ máy tạo lại được thì để ở `output/<tên video>/`, có rồi thì không chạy lại. Thứ người dùng đã duyệt thì để ở `labels/`, `library/`, `products/` và lưu git.
 - Máy Intel i5, RAM 8GB, không GPU rời: không dùng model local nặng.
 - Đường dẫn project có dấu cách và tiếng Việt: luôn đặt trong ngoặc kép, dùng `pathlib`.
 - Không commit video, model hay API key (`.env`).
 
 ## Thư mục
-- `src/video2context/`: code; `tests/`: pytest
-- `input/`: video đầu vào; `output/`: kết quả; `labels/`: đáp án gán tay
+- `src/video2context/`: code, mỗi bước một file, phần dùng chung ở `common.py`; `tests/`: pytest
+- `input/`: video đầu vào; `output/`: kết quả máy tạo (cả hai không lưu git)
+- `labels/<video>/`: nhãn hình và vai trò lời thoại đã duyệt
 - `models/`: model whisper
 - `library/`: bố cục mẫu để tái sử dụng, có lưu trong git; chỉ sửa tay trường `performance`
-- `products/`: thông tin sản phẩm mới (mẫu: `_template.json`); `scripts/`: kịch bản đã viết
+- `products/<sản phẩm>/`: `info.json` (mẫu: `products/_template.json`) và `kich_ban/`
 
 ## Lệnh
 - Kích hoạt môi trường: `source .venv/bin/activate` (Python 3.11)

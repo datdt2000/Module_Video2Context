@@ -1,0 +1,113 @@
+{
+  "labeled_by": "claude (xem ảnh + lời thoại)",
+  "product_first_scene": 3,
+  "notes": {
+    "name": "Tỉa lông mũi",
+    "opening": "Vấn đề và cảm xúc",
+    "trust": "Lông bám trên lưỡi dao, cạ thử trên da",
+    "people": "Nhiều người, nam và nữ",
+    "ending": "Cận sản phẩm, mời cho vào giỏ hàng"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "problem",
+      "visual": "Cận lông mũi lộ ra ngoài"
+    },
+    {
+      "id": 2,
+      "label": "problem",
+      "visual": "Nữ đưa tay lên mũi, ngại ngùng"
+    },
+    {
+      "id": 3,
+      "label": "how_to_use",
+      "visual": "Đưa dao vào mũi, xoay"
+    },
+    {
+      "id": 4,
+      "label": "result",
+      "visual": "Lông bám trên lưỡi dao"
+    },
+    {
+      "id": 5,
+      "label": "product_intro",
+      "visual": "Cầm hai cây dao tỉa"
+    },
+    {
+      "id": 6,
+      "label": "how_to_use",
+      "visual": "Nữ dùng dao tỉa"
+    },
+    {
+      "id": 7,
+      "label": "how_to_use",
+      "visual": "Cận mũi khi đang tỉa"
+    },
+    {
+      "id": 8,
+      "label": "result",
+      "visual": "Lông rơi ra khăn trắng"
+    },
+    {
+      "id": 9,
+      "label": "benefits",
+      "visual": "Cận răng bảo vệ của lưỡi dao"
+    },
+    {
+      "id": 10,
+      "label": "how_to_use",
+      "visual": "Lưỡi dao đặt cạnh lỗ mũi"
+    },
+    {
+      "id": 11,
+      "label": "benefits",
+      "visual": "Cạ lưỡi dao lên da để thử"
+    },
+    {
+      "id": 12,
+      "label": "benefits",
+      "visual": "Cận lưỡi dao"
+    },
+    {
+      "id": 13,
+      "label": "how_to_use",
+      "visual": "Cận mũi khi đang tỉa"
+    },
+    {
+      "id": 14,
+      "label": "how_to_use",
+      "visual": "Cận mũi khi đang tỉa"
+    },
+    {
+      "id": 15,
+      "label": "product_intro",
+      "visual": "Dao nhỏ gọn trên tay"
+    },
+    {
+      "id": 16,
+      "label": "how_to_use",
+      "visual": "Nam dùng dao tỉa"
+    },
+    {
+      "id": 17,
+      "label": "how_to_use",
+      "visual": "Nữ khác dùng dao tỉa"
+    },
+    {
+      "id": 18,
+      "label": "cta",
+      "visual": "Nữ dùng dao tỉa, voice nói giá và mời mua"
+    },
+    {
+      "id": 19,
+      "label": "cta",
+      "visual": "Cầm hai cây dao tỉa"
+    },
+    {
+      "id": 20,
+      "label": "cta",
+      "visual": "Hai cây dao trên tay"
+    }
+  ]
+}

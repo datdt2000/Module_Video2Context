@@ -1,8 +1,7 @@
-import json
-
 import pytest
 
 from video2context import script
+from video2context.common import save
 
 
 def beat(order, role, **extra):
@@ -70,12 +69,11 @@ def test_product_must_state_unknowns():
 
 
 def test_build_writes_readable_file(tmp_path, capsys):
-    for folder, name, data in (("products", "kem", product()), ("library", "mau", layout()), ("scripts/kem", "mau", good())):
-        (tmp_path / folder).mkdir(parents=True)
-        (tmp_path / folder / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
-    paths = [x for k in ("products", "scripts", "library") for x in (f"--{k}", str(tmp_path / k))]
+    for path, data in (("products/kem/info", product()), ("library/mau", layout()), ("products/kem/kich_ban/mau", good())):
+        save(tmp_path / f"{path}.json", data)
+    paths = [x for k in ("products", "library") for x in (f"--{k}", str(tmp_path / k))]
     assert script.main(["product", "kem", *paths]) == 0
     assert script.main(["build", "kem", *paths]) == 0
-    text = (tmp_path / "scripts/kem/index.md").read_text(encoding="utf-8")
+    text = (tmp_path / "products/kem/kich_ban/index.md").read_text(encoding="utf-8")
     assert "gót chân nứt đau" in text and "Câu đã bỏ: 2 (Đưa bằng chứng): chưa có bằng chứng." in text
     assert script.main(["check", "missing", *paths]) == 1

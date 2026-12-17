@@ -1,65 +1,67 @@
-# Bàn giao Video2Context (17/12/2026)
+# Bàn giao Video2Context (cập nhật 17/12/2026)
 
-Dành cho phiên Claude mới. Đọc sau `CLAUDE.md`: file đó có pipeline, quy ước và lệnh chạy; file này ghi trạng thái, lý do và những điều chưa xong.
+Dành cho phiên Claude mới. Đọc sau `CLAUDE.md`: file đó có pipeline, quy ước, thư mục và lệnh chạy; file này ghi trạng thái, lý do và những điều chưa xong.
 
 ## Người dùng muốn gì
-- Đưa vào một hoặc nhiều video quảng cáo, nhận về bố cục: phân cảnh nào nêu vấn đề, giới thiệu sản phẩm, cách dùng, công dụng, kết quả..., mỗi phần có bao nhiêu đoạn cut.
-- Kết quả mong muốn gần nhất: bảng so sánh các video với các dòng thời lượng, số cut, mở đầu, phần vấn đề, lúc sản phẩm xuất hiện, kết quả đầu tiên, cách tạo niềm tin, người thật, kết video.
-- Người dùng đang học cách dùng Claude Code (CLAUDE.md, skill, agent) và git, đã nhờ hướng dẫn cả phần này.
+- Phân tích video quảng cáo mẫu thành bố cục, gom thành thư viện (`library/`).
+- Khi có sản phẩm mới: chọn 5-6 bố cục, mỗi bố cục viết một kịch bản.
+- Sắp tới đưa vào thêm 10-20 video TikTok **quay màn hình**, nhiều ngành hàng và nhiều kiểu bố cục.
+- Muốn được chủ động đề xuất cải tiến skill `viet-kich-ban` khi gặp dạng kịch bản hoặc cách viết mới.
+- Đang học cách dùng Claude Code và git.
 
 ## Trạng thái
-| Bước | Trạng thái |
+| Phần | Trạng thái |
 |---|---|
-| 1. Tìm cảnh, `scenes.py` | Xong |
-| 2. Lời thoại, `transcribe.py` | Xong, whisper small, khoảng 16-25 giây mỗi video |
-| 3. Lấy ảnh mỗi cảnh | Chưa có module; lần trước dùng script tạm (ảnh ở 35% và 85% mỗi cảnh) |
-| 4. Gán nhãn | Claude xem ảnh + lời thoại trong phiên chat rồi ghi `labels.json`; chưa tự động |
-| 5. Báo cáo, `report.py` | Xong |
+| Tìm cảnh, lời thoại, lấy ảnh, báo cáo, bố cục mẫu | Xong, đã chạy trên 3 video |
+| Skill `/gan-nhan` | Đã viết, **chưa chạy trọn trên video mới** |
+| Skill `/viet-kich-ban` | Đã viết, mới tự viết thử 1 kịch bản cho sản phẩm giả định, **chưa chạy với sản phẩm thật** |
+| Thư viện | 3 bố cục: `daugoidau`, `Vien_xa_bon_cau`, `dao_tia_long_mui`; `performance` còn trống |
 
-Lần chạy cuối: 16 test đều qua.
+59 test đều qua ở lần chạy cuối.
 
-## Kết quả hiện có
-Xem `output/comparison.md`; dữ liệu từng video ở `output/<tên>/`.
+## Những điều người dùng đã chốt
+- Nhãn hình gán theo hình; riêng `cta` và `trust` theo lời thoại. 65 cảnh của 3 video không còn cảnh nào chưa chắc.
+- Lời thoại gán vai trò theo câu, không theo cut. Câu không nói rõ sản phẩm là gì thì thêm vai trò phụ `curiosity`.
+- Viết kịch bản bằng skill, chưa làm tool riêng gọi API.
+- Cấu trúc thư mục: thứ đã duyệt thì lưu git, thứ máy tạo lại được thì để ở `output/`.
 
-| | daugoidau | Vien_xa_bon_cau | dao_tia_long_mui |
-|---|---|---|---|
-| Khoảng phân tích (giây trong file gốc) | 1.27-36.63 | 0.37-25.13 | 0.1-23.43 |
-| Số đoạn cut | 25 | 20 | 20 |
-| Cảnh có nhãn chưa chắc (`uncertain`) | 7, 21, 24 | 16, 19 | 10, 18 |
-
-Số liệu khớp sát với bảng mẫu người dùng đưa. Người dùng chưa phản hồi về nhãn và chưa chốt bộ nhãn. `hook` và `trust` do Claude thêm vào.
+Claude tự thêm, người dùng chưa nhận xét: nhãn hình `cta` chỉ tính ở phần kết video; `trust` và `proof` cần nguồn cụ thể; các câu đánh dấu `optional`; tên bố cục, `best_for`, `needs`.
 
 ## Cách hiểu số liệu
-- "Số đoạn cut" trong báo cáo là số cảnh (`shot_count`), theo cách đếm của người dùng. `cut_count` trong `scenes.json` là số lần chuyển cảnh, ít hơn 1.
-- `scenes.json` và `transcript.json` dùng mốc thời gian của file gốc. `structure.json` và `comparison.md` tính từ đầu khoảng phân tích; độ lệch là `source_offset`.
+- "Số cut" trong báo cáo và thư viện là số cảnh (`shot_count`), theo cách đếm của người dùng. `cut_count` trong `scenes.json` là số lần chuyển cảnh, ít hơn 1.
+- `scenes.json`, `transcript.json`, `voice_roles.json` dùng mốc của file gốc. `structure.json`, `comparison.md` và `library/` tính từ đầu khoảng phân tích; độ lệch là `source_offset`.
+- Trong `library/`, mỗi cut thuộc đúng một câu (câu chồng lên nhiều nhất). `shot_count` bằng 0 là câu ngắn, dùng chung hình với câu kề bên.
+- Lời thoại trong `voice_roles.json` được chép lại theo nghĩa từ bản máy nghe, có chỗ phải đoán.
 
 ## Những điều đã rút ra
-- 3 video đều là bản quay màn hình TikTok, gần nửa dưới là giao diện đứng yên. Không cắt vùng hình thì sót hơn nửa số cut.
-- Đầu và cuối bản quay có phần thừa: đoạn phát lặp lại, video bị tạm dừng, Control Center. Các mốc `--start/--end` được chọn bằng mắt.
-- Không dùng `AdaptiveDetector`: nó sót cut khi có hai đỉnh sát nhau hoặc tay chuyển động nhanh. `find_cuts` yêu cầu điểm >= 27 và >= 2,8 lần trung vị xung quanh.
-- Khung hình loé dưới 0,25 giây ngay chỗ cắt được gộp vào cảnh sau, nên ảnh đầu của vài cảnh trông khác phần còn lại.
-- Whisper tự bịa câu "Hãy subscribe cho kênh La La School..." ở cuối; `clean_segments` đã lọc.
+- **Vùng cắt 0.12-0.53 chỉ hợp với 3 video này**, vì chúng có khung cam đứng yên ở nửa dưới. Video TikTok khác thường chiếm cả màn hình, phải chọn vùng cắt riêng. Không cắt phần đứng yên thì sót nhiều cut.
+- Đầu và cuối bản quay màn hình thường có phần thừa: đoạn phát thử, phát lặp lại, tạm dừng, Control Center. Các mốc `--start/--end` hiện được chọn bằng mắt.
+- Đoạn phát lặp ở cuối từng làm whisper ghi trễ câu mời mua gần 3 giây, nên `transcribe.py` chỉ nghe trong khoảng `--start/--end` của bước 1.
+- Whisper nghe "chồng em" thành "trồng anh", "em" thành "anh", và hay bịa câu "Hãy subscribe cho kênh La La School..." ở cuối; `clean_segments` lọc câu bịa.
+- Không dùng `AdaptiveDetector`: sót cut khi có hai đỉnh sát nhau hoặc tay chuyển động nhanh. `find_cuts` yêu cầu điểm >= 27 và >= 2,8 lần trung vị xung quanh.
+- Khung hình loé dưới 0,25 giây ở chỗ cắt được gộp vào cảnh sau, nên ảnh gán nhãn lấy ở 30%, 60%, 90% của cảnh.
 
 ## Hạn chế đã biết
-- Có thể sót 1 cut ở Vien_xa_bon_cau, khoảng giây 6 của file gốc: góc quay đổi nhưng màu gần giống nhau.
-- Ngưỡng tìm cut được chỉnh trên chính 3 video này, chưa thử video khác.
-- Lời thoại sai chính tả nhiều và có thể lệch khoảng nửa giây so với hình.
-- `report.py` chỉ phát hiện nhãn cũ khi số cảnh thay đổi; nếu chỉ mốc thời gian đổi thì phải tự kiểm tra lại nhãn.
-- `output/` không nằm trong git, nên `labels.json` chỉ có trên máy này.
+- Ngưỡng tìm cut và quy tắc gán nhãn đều dựa trên chính 3 video này.
+- Có thể sót 1 cut ở Vien_xa_bon_cau, khoảng giây 6 của file gốc.
+- Nhãn gắn với số thứ tự cảnh. Chạy lại bước 1 với tham số khác thì nhãn có thể lệch; code chỉ phát hiện khi số cảnh thay đổi.
+- Vùng cắt và mốc đầu/cuối của từng video chỉ lưu ở `output/<tên>/scenes.json` (không có trong git); của 3 video hiện có thì ghi thêm trong `CLAUDE.md`.
+- Chưa hỗ trợ bố cục mẫu cho video không có lời thoại.
+- `script.py` soát cấu trúc, độ dài, chép lại video mẫu và thông tin còn thiếu; không biết nội dung có đúng sự thật không.
+
+## Hướng đi tiếp
+1. Viết phần tự gợi ý vùng cắt và mốc đầu/cuối cho video quay màn hình, thử trên 3 video đã có đáp án, rồi đưa vào `/gan-nhan`. Nên lưu các giá trị này vào `labels/<tên>/` để có trong git. (đã đề xuất, người dùng chưa trả lời)
+2. Chạy `/gan-nhan` với 2 video mới, duyệt kỹ, rồi mới làm mỗi phiên 3-5 video.
+3. Chạy `/viet-kich-ban` với một sản phẩm thật.
+4. Điền `performance` khi có số liệu.
 
 ## Git
-- Remote: `git@github.com:datdt2000/Module_Video2Context.git`, nhánh `main`. Push qua SSH đã chạy được.
-- Trên GitHub mới có commit khung `5257fbc`.
-- Chưa commit: `CLAUDE.md` (đã sửa), `pyproject.toml`, `scenes.py`, `transcribe.py`, `report.py`, `tests/`, và file này. Claude đã hỏi về việc commit và push code nhưng người dùng chưa trả lời.
+- Remote: `git@github.com:datdt2000/Module_Video2Context.git`, nhánh `main`, push qua SSH đã chạy được.
+- Trên GitHub mới có commit khung `5257fbc`. Các commit sau đó (từ `5ffdcb2`) chỉ có trên máy, chưa push; xem `git log origin/main..main`.
+- `library/` và `labels/` có chép lời thoại của video mẫu: cân nhắc nếu repo để công khai.
 
 ## Môi trường
 - `.venv` dùng Python 3.11 do `uv` cài tại `~/.local/share/uv/python/`; xoá thư mục đó thì `.venv` hỏng. Bản thân `uv` chỉ nằm trong thư mục tạm, nhưng `.venv` có sẵn `pip`.
 - `.venv` có cả `opencv-python` và `opencv-python-headless` cùng phiên bản; gói headless là thừa, hiện không gây lỗi.
 - Homebrew không cài được ffmpeg và whisper.cpp vì Command Line Tools quá cũ so với macOS 15.
 - Cảnh báo của pydub "Couldn't find ffmpeg" khi chạy là vô hại: code tự lấy ffmpeg trong `.venv`.
-
-## Hướng đi tiếp (chưa quyết định)
-- Người dùng xem lại 7 cảnh chưa chắc và chốt bộ nhãn.
-- Tự động hoá bước 3 và 4 bằng Claude API. Người dùng đã được báo rằng API tính phí riêng, chưa quyết định.
-- Thử thêm video mới để kiểm tra ngưỡng tìm cut.
-- Tạo skill chạy toàn bộ quy trình khi đã ổn định.

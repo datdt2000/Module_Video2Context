@@ -1,0 +1,112 @@
+{
+  "labeled_by": "claude (bản thử, text chép lại theo nghĩa)",
+  "layout": {
+    "name": "Kể trải nghiệm của người thân",
+    "summary": "Vấn đề → sản phẩm → kết quả sớm → kể lại từ lúc hoài nghi → bằng chứng → nhắc kết quả → cảnh báo và mời mua.",
+    "product": "Dầu gội",
+    "category": "Chăm sóc tóc",
+    "narrator": "Người vợ kể chuyện mua sản phẩm cho chồng dùng, xưng 'em', gọi người xem là 'các vợ', giọng tâm sự như chị em",
+    "best_for": "Sản phẩm xử lý một vấn đề nhìn thấy được, khách từng thử nhiều loại không đỡ",
+    "needs": [
+      "Cảnh quay vấn đề trước khi dùng",
+      "Cảnh quay kết quả sau khi dùng",
+      "Người thật dùng sản phẩm",
+      "Bằng chứng chuyên môn có thật"
+    ]
+  },
+  "utterances": [
+    {
+      "id": 1,
+      "start": 1.27,
+      "end": 3.3,
+      "role": "problem",
+      "text": "Bị viêm nấm da đầu, gàu nhiều, ngứa ngáy",
+      "cue": "Nói thẳng các triệu chứng khách đang chịu, liệt kê ngắn"
+    },
+    {
+      "id": 2,
+      "start": 3.3,
+      "end": 5.72,
+      "role": "product_intro",
+      "text": "Em gội cho chồng em cái này mới khoảng 1 tuần thôi",
+      "cue": "Giới thiệu sản phẩm qua việc người thân đang dùng, nhấn thời gian dùng còn ngắn"
+    },
+    {
+      "id": 3,
+      "start": 5.72,
+      "end": 11.2,
+      "role": "result",
+      "text": "Giờ đầu chồng em sạch gàu, hết viêm nấm, hết ngứa, trộm vía lắm",
+      "cue": "Khẳng định từng triệu chứng ở câu đầu đã hết"
+    },
+    {
+      "id": 4,
+      "start": 11.2,
+      "end": 15.36,
+      "role": "skepticism",
+      "text": "Lúc đầu em cũng không kỳ vọng, vì chồng dùng nhiều loại rồi mà không cải thiện",
+      "cue": "Kể đã thử nhiều cách không đỡ, để người xem thấy giống mình"
+    },
+    {
+      "id": 5,
+      "start": 15.36,
+      "end": 18.97,
+      "role": "reason_to_buy",
+      "text": "Thấy mọi người dùng loại này ok lắm, giá cũng rẻ nên em mua về",
+      "cue": "Nêu lý do quyết định mua: được nhiều người khen và giá dễ chịu",
+      "optional": true
+    },
+    {
+      "id": 6,
+      "start": 18.97,
+      "end": 20.96,
+      "role": "result",
+      "text": "Được 1 tuần nay mà hiệu quả bất ngờ luôn",
+      "cue": "Kết quả vượt mong đợi sau thời gian ngắn",
+      "optional": true
+    },
+    {
+      "id": 7,
+      "start": 20.96,
+      "end": 25.2,
+      "role": "proof",
+      "text": "Dầu gội này đã được bác sĩ da liễu thử nghiệm, mọi người cứ yên tâm sử dụng",
+      "cue": "Dẫn nguồn chuyên môn có thật để người xem yên tâm",
+      "optional": true
+    },
+    {
+      "id": 8,
+      "start": 25.2,
+      "end": 28.1,
+      "role": "result",
+      "text": "Đầu chồng em giờ hết gàu, hết ngứa, mừng lắm",
+      "cue": "Nhắc lại kết quả kèm cảm xúc"
+    },
+    {
+      "id": 9,
+      "start": 28.1,
+      "end": 31.84,
+      "role": "sensation",
+      "text": "Mùi thơm dịu, gội vào mát, dễ chịu lắm",
+      "cue": "Tả cảm giác khi dùng: mùi, độ mát, sự dễ chịu",
+      "optional": true
+    },
+    {
+      "id": 10,
+      "start": 31.84,
+      "end": 35.6,
+      "role": "warning",
+      "text": "Bị gàu nhiều, viêm nấm ngứa thì đừng gãi, không khỏi mà còn nặng thêm",
+      "cue": "Nhắc lại vấn đề, cảnh báo một thói quen sai làm nặng thêm",
+      "optional": true
+    },
+    {
+      "id": 11,
+      "start": 35.6,
+      "end": 36.63,
+      "role": "cta",
+      "text": "Cứ mua cái chai này",
+      "cue": "Bảo mua ngay bằng một câu rất ngắn"
+    }
+  ]
+}

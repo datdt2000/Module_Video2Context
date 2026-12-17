@@ -1,0 +1,87 @@
+{
+  "labeled_by": "claude (bản thử, text chép lại theo nghĩa)",
+  "layout": {
+    "name": "Câu gây tò mò rồi nêu tính năng",
+    "summary": "Câu chia người xem thành hai kiểu → cách dùng đơn giản → đặc điểm → gọi đúng người có vấn đề → tiện lợi → giá → chỉ chỗ mua.",
+    "product": "Dao tỉa lông mũi",
+    "category": "Chăm sóc cá nhân",
+    "narrator": "Người bán giới thiệu thẳng với người xem, gọi là 'các vợ', không kể chuyện riêng, giọng dí dỏm rồi dứt khoát",
+    "best_for": "Dụng cụ nhỏ, dễ dùng, có chi tiết cấu tạo đáng nói",
+    "needs": [
+      "Cảnh quay thao tác dùng",
+      "Cận cảnh cấu tạo",
+      "Người thật dùng sản phẩm"
+    ]
+  },
+  "utterances": [
+    {
+      "id": 1,
+      "start": 0.1,
+      "end": 5.12,
+      "role": "curiosity",
+      "text": "Trên đời có hai kiểu người không cần tỉa lông mũi: người không coi trọng ngoại hình và người chưa dùng dao tỉa chất lượng",
+      "cue": "Chia người xem thành hai kiểu, vế sau dẫn vào sản phẩm"
+    },
+    {
+      "id": 2,
+      "start": 5.12,
+      "end": 9.68,
+      "role": "how_to_use",
+      "text": "Dao tỉa cầm tay này chỉ cần đưa vào mũi xoay nhẹ vài vòng, lông mũi sẽ được cắt gọn gàng",
+      "cue": "Gọi tên sản phẩm, tả thao tác thật đơn giản và kết quả ngay sau đó",
+      "uncertain": true
+    },
+    {
+      "id": 3,
+      "start": 9.68,
+      "end": 13.92,
+      "role": "benefits",
+      "text": "Lưỡi dao có răng bảo vệ, chỉ cắt lông, không tổn thương da, an toàn và dùng được lâu",
+      "cue": "Nêu đặc điểm cấu tạo rồi nói lợi ích, gỡ nỗi lo về an toàn"
+    },
+    {
+      "id": 4,
+      "start": 13.92,
+      "end": 16.16,
+      "role": "problem",
+      "secondary_role": "curiosity",
+      "text": "Ai có lông mũi lộ ra ngoài cứ yên tâm dùng",
+      "cue": "Gọi người đang gặp vấn đề, chỉ nhắc vấn đề, không nói dùng sản phẩm gì, để người xem tò mò"
+    },
+    {
+      "id": 5,
+      "start": 16.16,
+      "end": 17.9,
+      "role": "benefits",
+      "text": "Một cây nhỏ xíu bỏ túi, đi đâu cũng tiện",
+      "cue": "Nêu sự tiện lợi trong đời sống hằng ngày",
+      "optional": true
+    },
+    {
+      "id": 6,
+      "start": 17.9,
+      "end": 19.75,
+      "role": "other",
+      "text": "Cả nam lẫn nữ đều phải thủ sẵn",
+      "cue": "Mở rộng đối tượng: ai cũng cần có",
+      "optional": true
+    },
+    {
+      "id": 7,
+      "start": 19.75,
+      "end": 21.3,
+      "role": "reason_to_buy",
+      "text": "Đang có giá dùng thử siêu rẻ",
+      "cue": "Nêu giá ưu đãi ngay trước lời mời",
+      "optional": true
+    },
+    {
+      "id": 8,
+      "start": 21.3,
+      "end": 23.28,
+      "role": "cta",
+      "text": "Các vợ nhớ nhấn ngay vào giỏ hàng thăm nhà",
+      "cue": "Chỉ rõ chỗ bấm mua"
+    }
+  ]
+}

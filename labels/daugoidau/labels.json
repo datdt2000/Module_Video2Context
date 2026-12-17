@@ -1,0 +1,138 @@
+{
+  "labeled_by": "claude (xem ảnh + lời thoại)",
+  "product_first_scene": 4,
+  "notes": {
+    "name": "Dầu gội",
+    "opening": "Vấn đề",
+    "trust": "Voice nhắc bác sĩ da liễu, kể trải nghiệm 1 tuần, cho xem da đầu sau khi dùng",
+    "people": "Có, nam và nữ",
+    "ending": "Nhắc lại vấn đề, cận chai"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "problem",
+      "visual": "Gãi đầu, gàu rơi"
+    },
+    {
+      "id": 2,
+      "label": "problem",
+      "visual": "Cận gàu trắng trên tóc"
+    },
+    {
+      "id": 3,
+      "label": "problem",
+      "visual": "Cận da đầu ửng đỏ"
+    },
+    {
+      "id": 4,
+      "label": "product_intro",
+      "visual": "Cầm chai dầu gội, chỉ vào nhãn"
+    },
+    {
+      "id": 5,
+      "label": "result",
+      "visual": "Vạch tóc, da đầu sạch"
+    },
+    {
+      "id": 6,
+      "label": "result",
+      "visual": "Vạch tóc sau gáy, da đầu sạch"
+    },
+    {
+      "id": 7,
+      "label": "result",
+      "visual": "Cận da đầu hơi đỏ, không thấy gàu"
+    },
+    {
+      "id": 8,
+      "label": "result",
+      "visual": "Vạch tóc, da đầu sạch"
+    },
+    {
+      "id": 9,
+      "label": "how_to_use",
+      "visual": "Xoa dầu gội trên lòng bàn tay"
+    },
+    {
+      "id": 10,
+      "label": "how_to_use",
+      "visual": "Nam gội đầu, thấy mặt"
+    },
+    {
+      "id": 11,
+      "label": "how_to_use",
+      "visual": "Gội đầu, nhiều bọt"
+    },
+    {
+      "id": 12,
+      "label": "how_to_use",
+      "visual": "Bơm dầu gội lên tóc"
+    },
+    {
+      "id": 13,
+      "label": "how_to_use",
+      "visual": "Xoa bọt trên tóc"
+    },
+    {
+      "id": 14,
+      "label": "product_intro",
+      "visual": "Cận chai dầu gội"
+    },
+    {
+      "id": 15,
+      "label": "how_to_use",
+      "visual": "Nam gội đầu, nhìn từ sau"
+    },
+    {
+      "id": 16,
+      "label": "how_to_use",
+      "visual": "Bơm dầu gội ra tay"
+    },
+    {
+      "id": 17,
+      "label": "trust",
+      "visual": "Cận chai, voice nói bác sĩ đã thử nghiệm"
+    },
+    {
+      "id": 18,
+      "label": "trust",
+      "visual": "Nữ cầm chai trước camera"
+    },
+    {
+      "id": 19,
+      "label": "result",
+      "visual": "Vạch tóc sau gáy, da đầu sạch"
+    },
+    {
+      "id": 20,
+      "label": "how_to_use",
+      "visual": "Bơm dầu gội ra tay, cận chất dầu gội"
+    },
+    {
+      "id": 21,
+      "label": "how_to_use",
+      "visual": "Xoa bọt trên tóc"
+    },
+    {
+      "id": 22,
+      "label": "problem",
+      "visual": "Gãi đầu, gàu rơi"
+    },
+    {
+      "id": 23,
+      "label": "problem",
+      "visual": "Dùng que gạt gàu trên da đầu"
+    },
+    {
+      "id": 24,
+      "label": "how_to_use",
+      "visual": "Xoa bọt trên tóc"
+    },
+    {
+      "id": 25,
+      "label": "cta",
+      "visual": "Cận chai dầu gội"
+    }
+  ]
+}

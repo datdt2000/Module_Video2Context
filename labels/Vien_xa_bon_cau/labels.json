@@ -1,0 +1,113 @@
+{
+  "labeled_by": "claude (xem ảnh + lời thoại)",
+  "product_first_scene": 4,
+  "notes": {
+    "name": "Viên tẩy bồn cầu",
+    "opening": "Hình ảnh lạ (hạt trong suốt, nước xoáy xanh tím)",
+    "trust": "Nước đổi màu xanh, thả thử vào két nước",
+    "people": "Chỉ có tay",
+    "ending": "Cận viên tẩy và hộp, mời dùng thử"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "hook",
+      "visual": "Hạt trong suốt phủ kín màn hình"
+    },
+    {
+      "id": 2,
+      "label": "hook",
+      "visual": "Hạt đổi màu, nước xoáy xanh tím"
+    },
+    {
+      "id": 3,
+      "label": "problem",
+      "visual": "Bồn cầu có nước nâu bẩn"
+    },
+    {
+      "id": 4,
+      "label": "product_intro",
+      "visual": "Các hộp sản phẩm"
+    },
+    {
+      "id": 5,
+      "label": "result",
+      "visual": "Bồn cầu nước xanh, hiệu ứng hoa"
+    },
+    {
+      "id": 6,
+      "label": "product_intro",
+      "visual": "Viên tẩy còn trong vỉ"
+    },
+    {
+      "id": 7,
+      "label": "product_intro",
+      "visual": "Cầm viên tẩy, cận cảnh"
+    },
+    {
+      "id": 8,
+      "label": "product_intro",
+      "visual": "Chỉ vào chi tiết viên tẩy"
+    },
+    {
+      "id": 9,
+      "label": "result",
+      "visual": "Xả nước, nước xanh cuốn trôi"
+    },
+    {
+      "id": 10,
+      "label": "how_to_use",
+      "visual": "Thả viên tẩy vào két nước"
+    },
+    {
+      "id": 11,
+      "label": "result",
+      "visual": "Nước xanh chảy trong bồn"
+    },
+    {
+      "id": 12,
+      "label": "result",
+      "visual": "Bồn cầu sạch, hiệu ứng hoa"
+    },
+    {
+      "id": 13,
+      "label": "result",
+      "visual": "Nước xanh đậm xoáy trong bồn"
+    },
+    {
+      "id": 14,
+      "label": "product_intro",
+      "visual": "Cận viên tẩy"
+    },
+    {
+      "id": 15,
+      "label": "product_intro",
+      "visual": "Cầm viên tẩy trước hộp"
+    },
+    {
+      "id": 16,
+      "label": "how_to_use",
+      "visual": "Cầm viên tẩy còn bọc màng trên bồn cầu"
+    },
+    {
+      "id": 17,
+      "label": "result",
+      "visual": "Nước xanh trong bồn"
+    },
+    {
+      "id": 18,
+      "label": "result",
+      "visual": "Cận nước xanh"
+    },
+    {
+      "id": 19,
+      "label": "product_intro",
+      "visual": "Xoay viên tẩy trước camera"
+    },
+    {
+      "id": 20,
+      "label": "cta",
+      "visual": "Cận hộp, voice mời thử"
+    }
+  ]
+}

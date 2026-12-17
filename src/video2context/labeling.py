@@ -4,27 +4,23 @@ Chạy: PYTHONPATH=src python -m video2context.labeling prepare <tên>
       PYTHONPATH=src python -m video2context.labeling check <tên> [--file labels.new.json]
       PYTHONPATH=src python -m video2context.labeling compare <tên>
 `prepare` ghi output/<tên>/frames/page_XX.jpg và in lời thoại từng cảnh. Mốc thời gian theo file gốc.
+File nhãn nằm ở labels/<tên>/.
 Việc gán nhãn do skill .claude/skills/gan-nhan thực hiện.
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from video2context.report import LABELS
+from video2context.common import LABELS, load
 from video2context.scenes import FULL_FRAME, crop_rows
 
 # Bỏ đầu cảnh vì khung hình loé ở chỗ cắt được gộp vào cảnh sau
 POSITIONS = (0.3, 0.6, 0.9)
 NOTE_KEYS = ("name", "opening", "trust", "people", "ending")
-
-
-def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def pick_frames(scene: dict) -> list[int]:
@@ -113,8 +109,9 @@ def main(argv=None) -> int:
     parser.add_argument("--file", default="labels.json", help="file nhãn cần kiểm tra (check)")
     parser.add_argument("--input", type=Path, default=Path("input"))
     parser.add_argument("--output", type=Path, default=Path("output"))
+    parser.add_argument("--labels", type=Path, default=Path("labels"))
     args = parser.parse_args(argv)
-    folder = args.output / args.name
+    folder, label_folder = args.output / args.name, args.labels / args.name
 
     try:
         scenes = load(folder / "scenes.json")
@@ -126,11 +123,11 @@ def main(argv=None) -> int:
                 said = " | ".join(f"[{x['start']:.2f}-{x['end']:.2f}] {x['text']}" for x in spoken_during(s, segments))
                 print(f"#{s['id']} {s['start']:.2f}-{s['end']:.2f}s: {said or '(không có lời)'}")
             for title, stem in (("nhãn hình", "labels"), ("vai trò lời thoại", "voice_roles")):
-                exists = (folder / f"{stem}.json").is_file()
-                print(f"Ghi {title} vào: {folder / (stem + ('.new.json' if exists else '.json'))}")
+                exists = (label_folder / f"{stem}.json").is_file()
+                print(f"Ghi {title} vào: {label_folder / (stem + ('.new.json' if exists else '.json'))}")
             return 0
         new_file = args.file if args.action == "check" else "labels.new.json"
-        labels = load(folder / new_file)
+        labels = load(label_folder / new_file)
         if problems := find_problems(scenes, labels):
             print("\n".join(f"{new_file}: LỖI - {p}" for p in problems), file=sys.stderr)
             return 1
@@ -138,7 +135,7 @@ def main(argv=None) -> int:
             unsure = [t["id"] for t in labels["scenes"] if t.get("uncertain")]
             print(f"{new_file}: hợp lệ, {len(labels['scenes'])} cảnh, chưa chắc: {unsure or 'không có'}")
             return 0
-        changed = differences(load(folder / "labels.json"), labels)
+        changed = differences(load(label_folder / "labels.json"), labels)
         print(f"Trùng {len(labels['scenes']) - len(changed)}/{len(labels['scenes'])} cảnh")
         for scene_id, old, new in changed:
             print(f"cảnh {scene_id}: {old} -> {new}")

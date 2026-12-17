@@ -1,6 +1,7 @@
 import pytest
 
 from video2context import report, transcribe
+from video2context.common import load, save
 
 
 def sample():
@@ -44,3 +45,17 @@ def test_rejects_unknown_label():
 def test_removes_invented_ending_even_when_split():
     texts = ["thật", "", "Để không bỏ lỡ những video hấp", "dẫn."]
     assert [s["text"] for s in transcribe.clean_segments([{"text": t} for t in texts])] == ["thật"]
+
+
+def test_comparison_only_when_several_videos(tmp_path):
+    scenes, labels, transcript = sample()
+    for name in ("a", "b"):
+        save(tmp_path / "output" / name / "scenes.json", scenes)
+        save(tmp_path / "output" / name / "transcript.json", transcript)
+        save(tmp_path / "labels" / name / "labels.json", labels)
+    paths = ["--output", str(tmp_path / "output"), "--labels", str(tmp_path / "labels")]
+    assert report.main(["a", *paths]) == 0
+    assert load(tmp_path / "output/a/structure.json")["shot_count"] == 5
+    assert not (tmp_path / "output/comparison.md").exists()
+    assert report.main(["a", "b", *paths]) == 0
+    assert (tmp_path / "output/comparison.md").is_file()
